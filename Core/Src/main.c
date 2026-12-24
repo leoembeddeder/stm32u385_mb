@@ -93,7 +93,7 @@ int main(void)
   MX_USB_PCD_Init();
   MX_LPUART1_UART_Init();
   /* USER CODE BEGIN 2 */
-  NMBS_init();
+  Modbus_Init();
 
   /* USER CODE END 2 */
 
@@ -101,7 +101,7 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-  	NMBS_tasks();
+  	Modbus_Process();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

@@ -1,0 +1,6 @@
+---- server_input_registers Matches (5 in 2 files) ----
+modbus.c (modbus) line 37 : uint16_t server_input_registers[INPUT_REGS_ADDR_MAX + 1];
+mb_input_reg_set in modbus.c (modbus) : 	_reg_set(server_input_registers, addr, value);
+mb_input_reg_get in modbus.c (modbus) : 	return _reg_get(server_input_registers, addr);
+handle_read_input_registers in modbus.c (modbus) :         registers_out[i] = server_input_registers[address + i];
+modbus.h (modbus) line 28 : extern uint16_t server_input_registers[];

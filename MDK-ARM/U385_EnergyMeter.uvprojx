@@ -567,6 +567,16 @@
           </Files>
         </Group>
         <Group>
+          <GroupName>md_data</GroupName>
+          <Files>
+            <File>
+              <FileName>mb_assert.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\modbus\mb_assert.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
           <GroupName>::CMSIS</GroupName>
         </Group>
       </Groups>

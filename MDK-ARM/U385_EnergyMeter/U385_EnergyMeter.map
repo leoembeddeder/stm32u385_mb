@@ -25,8 +25,8 @@ Section Cross References
     main.o(.text.main) refers to usart.o(.text.MX_USART1_UART_Init) for MX_USART1_UART_Init
     main.o(.text.main) refers to usb.o(.text.MX_USB_PCD_Init) for MX_USB_PCD_Init
     main.o(.text.main) refers to usart.o(.text.MX_LPUART1_UART_Init) for MX_LPUART1_UART_Init
-    main.o(.text.main) refers to modbus.o(.text.NMBS_init) for NMBS_init
-    main.o(.text.main) refers to modbus.o(.text.NMBS_tasks) for NMBS_tasks
+    main.o(.text.main) refers to modbus.o(.text.Modbus_Init) for Modbus_Init
+    main.o(.text.main) refers to modbus.o(.text.Modbus_Process) for Modbus_Process
     main.o(.ARM.exidx.text.main) refers to main.o(.text.main) for [Anonymous Symbol]
     main.o(.text.SystemClock_Config) refers to memseta.o(.text) for __aeabi_memclr4
     main.o(.text.SystemClock_Config) refers to stm32u3xx_hal_pwr_ex.o(.text.HAL_PWREx_ConfigSupply) for HAL_PWREx_ConfigSupply
@@ -852,43 +852,55 @@ Section Cross References
     system_stm32u3xx.o(.text.SystemCoreClockUpdate) refers to system_stm32u3xx.o(.data.SystemCoreClock) for SystemCoreClock
     system_stm32u3xx.o(.text.SystemCoreClockUpdate) refers to system_stm32u3xx.o(.rodata.AHBPrescTable) for AHBPrescTable
     system_stm32u3xx.o(.ARM.exidx.text.SystemCoreClockUpdate) refers to system_stm32u3xx.o(.text.SystemCoreClockUpdate) for [Anonymous Symbol]
+    modbus.o(.ARM.exidx.text._reg_set) refers to modbus.o(.text._reg_set) for [Anonymous Symbol]
+    modbus.o(.ARM.exidx.text._reg_get) refers to modbus.o(.text._reg_get) for [Anonymous Symbol]
+    modbus.o(.ARM.exidx.text._get_bit) refers to modbus.o(.text._get_bit) for [Anonymous Symbol]
+    modbus.o(.ARM.exidx.text._set_bit) refers to modbus.o(.text._set_bit) for [Anonymous Symbol]
+    modbus.o(.text.mb_coil_set) refers to modbus.o(.bss.server_coils) for server_coils
+    modbus.o(.ARM.exidx.text.mb_coil_set) refers to modbus.o(.text.mb_coil_set) for [Anonymous Symbol]
+    modbus.o(.text.mb_coil_get) refers to modbus.o(.bss.server_coils) for server_coils
+    modbus.o(.ARM.exidx.text.mb_coil_get) refers to modbus.o(.text.mb_coil_get) for [Anonymous Symbol]
+    modbus.o(.text.mb_discrete_input_set) refers to modbus.o(.bss.server_discrete_inputs) for server_discrete_inputs
+    modbus.o(.ARM.exidx.text.mb_discrete_input_set) refers to modbus.o(.text.mb_discrete_input_set) for [Anonymous Symbol]
+    modbus.o(.text.mb_discrete_input_get) refers to modbus.o(.bss.server_discrete_inputs) for server_discrete_inputs
+    modbus.o(.ARM.exidx.text.mb_discrete_input_get) refers to modbus.o(.text.mb_discrete_input_get) for [Anonymous Symbol]
+    modbus.o(.text.mb_input_reg_set) refers to modbus.o(.bss.server_input_registers) for server_input_registers
+    modbus.o(.ARM.exidx.text.mb_input_reg_set) refers to modbus.o(.text.mb_input_reg_set) for [Anonymous Symbol]
+    modbus.o(.text.mb_input_reg_get) refers to modbus.o(.bss.server_input_registers) for server_input_registers
+    modbus.o(.ARM.exidx.text.mb_input_reg_get) refers to modbus.o(.text.mb_input_reg_get) for [Anonymous Symbol]
+    modbus.o(.text.mb_holding_reg_set) refers to modbus.o(.bss.server_registers) for server_registers
+    modbus.o(.ARM.exidx.text.mb_holding_reg_set) refers to modbus.o(.text.mb_holding_reg_set) for [Anonymous Symbol]
+    modbus.o(.text.mb_holding_reg_get) refers to modbus.o(.bss.server_registers) for server_registers
+    modbus.o(.ARM.exidx.text.mb_holding_reg_get) refers to modbus.o(.text.mb_holding_reg_get) for [Anonymous Symbol]
+    modbus.o(.text.Modbus_test) refers to puts.o(i.puts) for puts
+    modbus.o(.text.Modbus_test) refers to modbus.o(.bss.server_coils) for server_coils
+    modbus.o(.text.Modbus_test) refers to modbus.o(.rodata.str1.1) for .L.str.1
+    modbus.o(.text.Modbus_test) refers to printf6.o(i.__0printf$6) for __2printf
+    modbus.o(.text.Modbus_test) refers to stm32u3xx_hal.o(.text.HAL_Delay) for HAL_Delay
+    modbus.o(.ARM.exidx.text.Modbus_test) refers to modbus.o(.text.Modbus_test) for [Anonymous Symbol]
     modbus.o(.ARM.exidx.text.onError) refers to modbus.o(.text.onError) for [Anonymous Symbol]
-    modbus.o(.text.handle_read_coils) refers to modbus.o(.bss.server_coils) for server_coils
-    modbus.o(.ARM.exidx.text.handle_read_coils) refers to modbus.o(.text.handle_read_coils) for [Anonymous Symbol]
-    modbus.o(.text.handle_write_multiple_coils) refers to modbus.o(.bss.server_coils) for server_coils
-    modbus.o(.ARM.exidx.text.handle_write_multiple_coils) refers to modbus.o(.text.handle_write_multiple_coils) for [Anonymous Symbol]
-    modbus.o(.text.handle_write_single_coil) refers to modbus.o(.bss.server_coils) for server_coils
-    modbus.o(.ARM.exidx.text.handle_write_single_coil) refers to modbus.o(.text.handle_write_single_coil) for [Anonymous Symbol]
-    modbus.o(.text.handle_read_discrete_inputs) refers to modbus.o(.bss.server_discrete_inputs) for server_discrete_inputs
-    modbus.o(.ARM.exidx.text.handle_read_discrete_inputs) refers to modbus.o(.text.handle_read_discrete_inputs) for [Anonymous Symbol]
-    modbus.o(.text.handle_read_holding_registers) refers to modbus.o(.bss.server_registers) for server_registers
-    modbus.o(.ARM.exidx.text.handle_read_holding_registers) refers to modbus.o(.text.handle_read_holding_registers) for [Anonymous Symbol]
-    modbus.o(.text.handle_read_input_registers) refers to modbus.o(.bss.server_input_registers) for server_input_registers
-    modbus.o(.ARM.exidx.text.handle_read_input_registers) refers to modbus.o(.text.handle_read_input_registers) for [Anonymous Symbol]
-    modbus.o(.text.handle_write_multiple_registers) refers to modbus.o(.bss.server_registers) for server_registers
-    modbus.o(.ARM.exidx.text.handle_write_multiple_registers) refers to modbus.o(.text.handle_write_multiple_registers) for [Anonymous Symbol]
-    modbus.o(.text.handle_write_single_register) refers to modbus.o(.bss.server_registers) for server_registers
-    modbus.o(.ARM.exidx.text.handle_write_single_register) refers to modbus.o(.text.handle_write_single_register) for [Anonymous Symbol]
-    modbus.o(.text.NMBS_init) refers to modbus.o(.bss..L_MergedGlobals) for .L_MergedGlobals
-    modbus.o(.text.NMBS_init) refers to usart.o(.bss.huart1) for huart1
-    modbus.o(.text.NMBS_init) refers to stm32u3xx_hal_uart.o(.text.HAL_UART_Receive_IT) for HAL_UART_Receive_IT
-    modbus.o(.text.NMBS_init) refers to nanomodbus.o(.text.nmbs_platform_conf_create) for nmbs_platform_conf_create
-    modbus.o(.text.NMBS_init) refers to modbus.o(.text.read_serial) for read_serial
-    modbus.o(.text.NMBS_init) refers to modbus.o(.text.write_serial) for write_serial
-    modbus.o(.text.NMBS_init) refers to nanomodbus.o(.text.nmbs_callbacks_create) for nmbs_callbacks_create
-    modbus.o(.text.NMBS_init) refers to modbus.o(.text.handle_read_coils) for handle_read_coils
-    modbus.o(.text.NMBS_init) refers to modbus.o(.text.handle_read_discrete_inputs) for handle_read_discrete_inputs
-    modbus.o(.text.NMBS_init) refers to modbus.o(.text.handle_read_holding_registers) for handle_read_holding_registers
-    modbus.o(.text.NMBS_init) refers to modbus.o(.text.handle_read_input_registers) for handle_read_input_registers
-    modbus.o(.text.NMBS_init) refers to modbus.o(.text.handle_write_single_coil) for handle_write_single_coil
-    modbus.o(.text.NMBS_init) refers to modbus.o(.text.handle_write_single_register) for handle_write_single_register
-    modbus.o(.text.NMBS_init) refers to modbus.o(.text.handle_write_multiple_coils) for handle_write_multiple_coils
-    modbus.o(.text.NMBS_init) refers to modbus.o(.text.handle_write_multiple_registers) for handle_write_multiple_registers
-    modbus.o(.text.NMBS_init) refers to modbus.o(.bss.nmbs) for nmbs
-    modbus.o(.text.NMBS_init) refers to nanomodbus.o(.text.nmbs_server_create) for nmbs_server_create
-    modbus.o(.text.NMBS_init) refers to nanomodbus.o(.text.nmbs_set_read_timeout) for nmbs_set_read_timeout
-    modbus.o(.text.NMBS_init) refers to nanomodbus.o(.text.nmbs_set_byte_timeout) for nmbs_set_byte_timeout
-    modbus.o(.ARM.exidx.text.NMBS_init) refers to modbus.o(.text.NMBS_init) for [Anonymous Symbol]
+    modbus.o(.text.Modbus_Init) refers to modbus.o(.bss..L_MergedGlobals) for .L_MergedGlobals
+    modbus.o(.text.Modbus_Init) refers to usart.o(.bss.huart1) for huart1
+    modbus.o(.text.Modbus_Init) refers to stm32u3xx_hal_uart.o(.text.HAL_UART_Receive_IT) for HAL_UART_Receive_IT
+    modbus.o(.text.Modbus_Init) refers to modbus.o(.bss.modbus_usart_rx_cb) for modbus_usart_rx_cb
+    modbus.o(.text.Modbus_Init) refers to uart_ring.o(.text.cb_init) for cb_init
+    modbus.o(.text.Modbus_Init) refers to nanomodbus.o(.text.nmbs_platform_conf_create) for nmbs_platform_conf_create
+    modbus.o(.text.Modbus_Init) refers to modbus.o(.text.read_serial) for read_serial
+    modbus.o(.text.Modbus_Init) refers to modbus.o(.text.write_serial) for write_serial
+    modbus.o(.text.Modbus_Init) refers to nanomodbus.o(.text.nmbs_callbacks_create) for nmbs_callbacks_create
+    modbus.o(.text.Modbus_Init) refers to modbus.o(.text.handle_read_coils) for handle_read_coils
+    modbus.o(.text.Modbus_Init) refers to modbus.o(.text.handle_read_discrete_inputs) for handle_read_discrete_inputs
+    modbus.o(.text.Modbus_Init) refers to modbus.o(.text.handle_read_holding_registers) for handle_read_holding_registers
+    modbus.o(.text.Modbus_Init) refers to modbus.o(.text.handle_read_input_registers) for handle_read_input_registers
+    modbus.o(.text.Modbus_Init) refers to modbus.o(.text.handle_write_single_coil) for handle_write_single_coil
+    modbus.o(.text.Modbus_Init) refers to modbus.o(.text.handle_write_single_register) for handle_write_single_register
+    modbus.o(.text.Modbus_Init) refers to modbus.o(.text.handle_write_multiple_coils) for handle_write_multiple_coils
+    modbus.o(.text.Modbus_Init) refers to modbus.o(.text.handle_write_multiple_registers) for handle_write_multiple_registers
+    modbus.o(.text.Modbus_Init) refers to modbus.o(.bss.nmbs) for nmbs
+    modbus.o(.text.Modbus_Init) refers to nanomodbus.o(.text.nmbs_server_create) for nmbs_server_create
+    modbus.o(.text.Modbus_Init) refers to nanomodbus.o(.text.nmbs_set_read_timeout) for nmbs_set_read_timeout
+    modbus.o(.text.Modbus_Init) refers to nanomodbus.o(.text.nmbs_set_byte_timeout) for nmbs_set_byte_timeout
+    modbus.o(.ARM.exidx.text.Modbus_Init) refers to modbus.o(.text.Modbus_Init) for [Anonymous Symbol]
     modbus.o(.text.read_serial) refers to stm32u3xx_hal.o(.text.HAL_GetTick) for HAL_GetTick
     modbus.o(.text.read_serial) refers to modbus.o(.bss.modbus_usart_rx_cb) for modbus_usart_rx_cb
     modbus.o(.text.read_serial) refers to uart_ring.o(.text.cb_consume) for cb_consume
@@ -897,9 +909,26 @@ Section Cross References
     modbus.o(.text.write_serial) refers to usart.o(.bss.huart1) for huart1
     modbus.o(.text.write_serial) refers to stm32u3xx_hal_uart.o(.text.HAL_UART_Transmit) for HAL_UART_Transmit
     modbus.o(.ARM.exidx.text.write_serial) refers to modbus.o(.text.write_serial) for [Anonymous Symbol]
-    modbus.o(.text.NMBS_tasks) refers to modbus.o(.bss.nmbs) for nmbs
-    modbus.o(.text.NMBS_tasks) refers to nanomodbus.o(.text.nmbs_server_poll) for nmbs_server_poll
-    modbus.o(.ARM.exidx.text.NMBS_tasks) refers to modbus.o(.text.NMBS_tasks) for [Anonymous Symbol]
+    modbus.o(.text.handle_read_coils) refers to modbus.o(.bss.server_coils) for server_coils
+    modbus.o(.ARM.exidx.text.handle_read_coils) refers to modbus.o(.text.handle_read_coils) for [Anonymous Symbol]
+    modbus.o(.text.handle_read_discrete_inputs) refers to modbus.o(.bss.server_discrete_inputs) for server_discrete_inputs
+    modbus.o(.ARM.exidx.text.handle_read_discrete_inputs) refers to modbus.o(.text.handle_read_discrete_inputs) for [Anonymous Symbol]
+    modbus.o(.text.handle_write_multiple_coils) refers to modbus.o(.bss.server_coils) for server_coils
+    modbus.o(.ARM.exidx.text.handle_write_multiple_coils) refers to modbus.o(.text.handle_write_multiple_coils) for [Anonymous Symbol]
+    modbus.o(.text.handle_write_single_coil) refers to modbus.o(.bss.server_coils) for server_coils
+    modbus.o(.ARM.exidx.text.handle_write_single_coil) refers to modbus.o(.text.handle_write_single_coil) for [Anonymous Symbol]
+    modbus.o(.text.handle_read_holding_registers) refers to modbus.o(.bss.server_registers) for server_registers
+    modbus.o(.ARM.exidx.text.handle_read_holding_registers) refers to modbus.o(.text.handle_read_holding_registers) for [Anonymous Symbol]
+    modbus.o(.text.handle_read_input_registers) refers to modbus.o(.bss.server_input_registers) for server_input_registers
+    modbus.o(.ARM.exidx.text.handle_read_input_registers) refers to modbus.o(.text.handle_read_input_registers) for [Anonymous Symbol]
+    modbus.o(.text.handle_write_multiple_registers) refers to modbus.o(.bss.server_registers) for server_registers
+    modbus.o(.ARM.exidx.text.handle_write_multiple_registers) refers to modbus.o(.text.handle_write_multiple_registers) for [Anonymous Symbol]
+    modbus.o(.text.handle_write_single_register) refers to modbus.o(.bss.server_registers) for server_registers
+    modbus.o(.ARM.exidx.text.handle_write_single_register) refers to modbus.o(.text.handle_write_single_register) for [Anonymous Symbol]
+    modbus.o(.text.Modbus_Process) refers to modbus.o(.bss.nmbs) for nmbs
+    modbus.o(.text.Modbus_Process) refers to nanomodbus.o(.text.nmbs_server_poll) for nmbs_server_poll
+    modbus.o(.text.Modbus_Process) refers to modbus.o(.text.Modbus_test) for Modbus_test
+    modbus.o(.ARM.exidx.text.Modbus_Process) refers to modbus.o(.text.Modbus_Process) for [Anonymous Symbol]
     modbus.o(.text.HAL_UART_RxCpltCallback) refers to modbus.o(.bss..L_MergedGlobals) for .L_MergedGlobals
     modbus.o(.text.HAL_UART_RxCpltCallback) refers to modbus.o(.bss.modbus_usart_rx_cb) for modbus_usart_rx_cb
     modbus.o(.text.HAL_UART_RxCpltCallback) refers to uart_ring.o(.text.cb_produce) for cb_produce
@@ -918,39 +947,23 @@ Section Cross References
     nanomodbus.o(.ARM.exidx.text.nmbs_set_destination_rtu_address) refers to nanomodbus.o(.text.nmbs_set_destination_rtu_address) for [Anonymous Symbol]
     nanomodbus.o(.ARM.exidx.text.nmbs_set_platform_arg) refers to nanomodbus.o(.text.nmbs_set_platform_arg) for [Anonymous Symbol]
     nanomodbus.o(.text.recv_write_single_coil_res) refers to nanomodbus.o(.text.recv_res_header) for recv_res_header
-    nanomodbus.o(.text.recv_write_single_coil_res) refers to nanomodbus.o(.rodata.str1.1) for .L.str
-    nanomodbus.o(.text.recv_write_single_coil_res) refers to printf1.o(i.__0printf$1) for __2printf
-    nanomodbus.o(.text.recv_write_single_coil_res) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.ARM.exidx.text.recv_write_single_coil_res) refers to nanomodbus.o(.text.recv_write_single_coil_res) for [Anonymous Symbol]
     nanomodbus.o(.text.recv_res_header) refers to nanomodbus.o(.text.recv_msg_header) for recv_msg_header
-    nanomodbus.o(.text.recv_res_header) refers to printf1.o(i.__0printf$1) for __2printf
     nanomodbus.o(.text.recv_res_header) refers to nanomodbus.o(.text.recv_msg_footer) for recv_msg_footer
     nanomodbus.o(.ARM.exidx.text.recv_res_header) refers to nanomodbus.o(.text.recv_res_header) for [Anonymous Symbol]
     nanomodbus.o(.ARM.exidx.text.recv) refers to nanomodbus.o(.text.recv) for [Anonymous Symbol]
-    nanomodbus.o(.text.recv_msg_footer) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.ARM.exidx.text.recv_msg_footer) refers to nanomodbus.o(.text.recv_msg_footer) for [Anonymous Symbol]
     nanomodbus.o(.text.recv_write_single_register_res) refers to nanomodbus.o(.text.recv_res_header) for recv_res_header
-    nanomodbus.o(.text.recv_write_single_register_res) refers to nanomodbus.o(.rodata.str1.1) for .L.str.1
-    nanomodbus.o(.text.recv_write_single_register_res) refers to printf1.o(i.__0printf$1) for __2printf
-    nanomodbus.o(.text.recv_write_single_register_res) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.ARM.exidx.text.recv_write_single_register_res) refers to nanomodbus.o(.text.recv_write_single_register_res) for [Anonymous Symbol]
     nanomodbus.o(.text.recv_write_multiple_coils_res) refers to nanomodbus.o(.text.recv_res_header) for recv_res_header
-    nanomodbus.o(.text.recv_write_multiple_coils_res) refers to nanomodbus.o(.rodata.str1.1) for .L.str.2
-    nanomodbus.o(.text.recv_write_multiple_coils_res) refers to printf1.o(i.__0printf$1) for __2printf
-    nanomodbus.o(.text.recv_write_multiple_coils_res) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.ARM.exidx.text.recv_write_multiple_coils_res) refers to nanomodbus.o(.text.recv_write_multiple_coils_res) for [Anonymous Symbol]
     nanomodbus.o(.text.recv_write_multiple_registers_res) refers to nanomodbus.o(.text.recv_res_header) for recv_res_header
-    nanomodbus.o(.text.recv_write_multiple_registers_res) refers to nanomodbus.o(.rodata.str1.1) for .L.str.2
-    nanomodbus.o(.text.recv_write_multiple_registers_res) refers to printf1.o(i.__0printf$1) for __2printf
-    nanomodbus.o(.text.recv_write_multiple_registers_res) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.ARM.exidx.text.recv_write_multiple_registers_res) refers to nanomodbus.o(.text.recv_write_multiple_registers_res) for [Anonymous Symbol]
     nanomodbus.o(.text.recv_read_file_record_res) refers to nanomodbus.o(.text.recv_res_header) for recv_res_header
     nanomodbus.o(.text.recv_read_file_record_res) refers to nanomodbus.o(.text.recv_msg_footer) for recv_msg_footer
     nanomodbus.o(.text.recv_read_file_record_res) refers to memcpya.o(.text) for __aeabi_memcpy
     nanomodbus.o(.ARM.exidx.text.recv_read_file_record_res) refers to nanomodbus.o(.text.recv_read_file_record_res) for [Anonymous Symbol]
     nanomodbus.o(.text.recv_write_file_record_res) refers to nanomodbus.o(.text.recv_res_header) for recv_res_header
-    nanomodbus.o(.text.recv_write_file_record_res) refers to nanomodbus.o(.rodata.str1.1) for .L.str.3
-    nanomodbus.o(.text.recv_write_file_record_res) refers to printf1.o(i.__0printf$1) for __2printf
     nanomodbus.o(.text.recv_write_file_record_res) refers to nanomodbus.o(.text.recv_msg_footer) for recv_msg_footer
     nanomodbus.o(.text.recv_write_file_record_res) refers to memcmp.o(.text) for memcmp
     nanomodbus.o(.ARM.exidx.text.recv_write_file_record_res) refers to nanomodbus.o(.text.recv_write_file_record_res) for [Anonymous Symbol]
@@ -964,24 +977,21 @@ Section Cross References
     nanomodbus.o(.text.nmbs_server_create) refers to memseta.o(.text) for __aeabi_memclr4
     nanomodbus.o(.ARM.exidx.text.nmbs_server_create) refers to nanomodbus.o(.text.nmbs_server_create) for [Anonymous Symbol]
     nanomodbus.o(.text.nmbs_server_poll) refers to nanomodbus.o(.text.recv_msg_header) for recv_msg_header
-    nanomodbus.o(.text.nmbs_server_poll) refers to nanomodbus.o(.rodata.str1.1) for .L.str.4
-    nanomodbus.o(.text.nmbs_server_poll) refers to printf1.o(i.__0printf$1) for __2printf
+    nanomodbus.o(.text.nmbs_server_poll) refers to nanomodbus.o(.text.send_exception_msg) for send_exception_msg
     nanomodbus.o(.text.nmbs_server_poll) refers to nanomodbus.o(.text.handle_read_write_registers) for handle_read_write_registers
     nanomodbus.o(.text.nmbs_server_poll) refers to nanomodbus.o(.text.handle_read_discrete) for handle_read_discrete
     nanomodbus.o(.text.nmbs_server_poll) refers to nanomodbus.o(.text.handle_read_registers) for handle_read_registers
     nanomodbus.o(.text.nmbs_server_poll) refers to nanomodbus.o(.text.handle_write_file_record) for handle_write_file_record
     nanomodbus.o(.text.nmbs_server_poll) refers to nanomodbus.o(.text.handle_read_file_record) for handle_read_file_record
-    nanomodbus.o(.text.nmbs_server_poll) refers to nanomodbus.o(.text.send_exception_msg) for send_exception_msg
-    nanomodbus.o(.text.nmbs_server_poll) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.text.nmbs_server_poll) refers to nanomodbus.o(.text.recv_write_single_register_res) for recv_write_single_register_res
     nanomodbus.o(.text.nmbs_server_poll) refers to nanomodbus.o(.text.recv_read_device_identification_res) for recv_read_device_identification_res
     nanomodbus.o(.text.nmbs_server_poll) refers to nanomodbus.o(.text.put_res_header) for put_res_header
     nanomodbus.o(.text.nmbs_server_poll) refers to strlen.o(.text) for strlen
     nanomodbus.o(.text.nmbs_server_poll) refers to memcpya.o(.text) for __aeabi_memcpy
-    nanomodbus.o(.text.nmbs_server_poll) refers to nanomodbus.o(.text.recv_write_multiple_coils_res) for recv_write_multiple_coils_res
-    nanomodbus.o(.text.nmbs_server_poll) refers to nanomodbus.o(.text.recv_write_multiple_registers_res) for recv_write_multiple_registers_res
     nanomodbus.o(.text.nmbs_server_poll) refers to nanomodbus.o(.text.recv_write_single_coil_res) for recv_write_single_coil_res
+    nanomodbus.o(.text.nmbs_server_poll) refers to nanomodbus.o(.text.recv_write_multiple_coils_res) for recv_write_multiple_coils_res
     nanomodbus.o(.text.nmbs_server_poll) refers to nanomodbus.o(.text.send_msg) for send_msg
+    nanomodbus.o(.text.nmbs_server_poll) refers to nanomodbus.o(.text.recv_write_multiple_registers_res) for recv_write_multiple_registers_res
     nanomodbus.o(.text.nmbs_server_poll) refers to memseta.o(.text) for __aeabi_memclr4
     nanomodbus.o(.ARM.exidx.text.nmbs_server_poll) refers to nanomodbus.o(.text.nmbs_server_poll) for [Anonymous Symbol]
     nanomodbus.o(.ARM.exidx.text.nmbs_set_callbacks_arg) refers to nanomodbus.o(.text.nmbs_set_callbacks_arg) for [Anonymous Symbol]
@@ -989,146 +999,72 @@ Section Cross References
     nanomodbus.o(.ARM.exidx.text.nmbs_client_create) refers to nanomodbus.o(.text.nmbs_client_create) for [Anonymous Symbol]
     nanomodbus.o(.text.nmbs_read_coils) refers to nanomodbus.o(.text.read_discrete) for read_discrete
     nanomodbus.o(.ARM.exidx.text.nmbs_read_coils) refers to nanomodbus.o(.text.nmbs_read_coils) for [Anonymous Symbol]
-    nanomodbus.o(.text.read_discrete) refers to nanomodbus.o(.text.put_req_header) for put_req_header
-    nanomodbus.o(.text.read_discrete) refers to nanomodbus.o(.rodata.str1.1) for .L.str.2
-    nanomodbus.o(.text.read_discrete) refers to printf1.o(i.__0printf$1) for __2printf
-    nanomodbus.o(.text.read_discrete) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.text.read_discrete) refers to nanomodbus.o(.text.recv_read_discrete_res) for recv_read_discrete_res
     nanomodbus.o(.ARM.exidx.text.read_discrete) refers to nanomodbus.o(.text.read_discrete) for [Anonymous Symbol]
     nanomodbus.o(.text.nmbs_read_discrete_inputs) refers to nanomodbus.o(.text.read_discrete) for read_discrete
     nanomodbus.o(.ARM.exidx.text.nmbs_read_discrete_inputs) refers to nanomodbus.o(.text.nmbs_read_discrete_inputs) for [Anonymous Symbol]
     nanomodbus.o(.text.nmbs_read_holding_registers) refers to nanomodbus.o(.text.read_registers) for read_registers
     nanomodbus.o(.ARM.exidx.text.nmbs_read_holding_registers) refers to nanomodbus.o(.text.nmbs_read_holding_registers) for [Anonymous Symbol]
-    nanomodbus.o(.text.read_registers) refers to nanomodbus.o(.text.put_req_header) for put_req_header
-    nanomodbus.o(.text.read_registers) refers to printf1.o(i.__0printf$1) for __2printf
-    nanomodbus.o(.text.read_registers) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.text.read_registers) refers to nanomodbus.o(.text.recv_read_registers_res) for recv_read_registers_res
     nanomodbus.o(.ARM.exidx.text.read_registers) refers to nanomodbus.o(.text.read_registers) for [Anonymous Symbol]
     nanomodbus.o(.text.nmbs_read_input_registers) refers to nanomodbus.o(.text.read_registers) for read_registers
     nanomodbus.o(.ARM.exidx.text.nmbs_read_input_registers) refers to nanomodbus.o(.text.nmbs_read_input_registers) for [Anonymous Symbol]
-    nanomodbus.o(.text.nmbs_write_single_coil) refers to nanomodbus.o(.text.put_req_header) for put_req_header
-    nanomodbus.o(.text.nmbs_write_single_coil) refers to nanomodbus.o(.rodata.str1.1) for .L.str.1
-    nanomodbus.o(.text.nmbs_write_single_coil) refers to printf1.o(i.__0printf$1) for __2printf
-    nanomodbus.o(.text.nmbs_write_single_coil) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.text.nmbs_write_single_coil) refers to nanomodbus.o(.text.recv_write_single_coil_res) for recv_write_single_coil_res
     nanomodbus.o(.ARM.exidx.text.nmbs_write_single_coil) refers to nanomodbus.o(.text.nmbs_write_single_coil) for [Anonymous Symbol]
-    nanomodbus.o(.text.put_req_header) refers to nanomodbus.o(.rodata.str1.1) for .L.str.4
-    nanomodbus.o(.text.put_req_header) refers to printf1.o(i.__0printf$1) for __2printf
-    nanomodbus.o(.ARM.exidx.text.put_req_header) refers to nanomodbus.o(.text.put_req_header) for [Anonymous Symbol]
-    nanomodbus.o(.text.send_msg) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.ARM.exidx.text.send_msg) refers to nanomodbus.o(.text.send_msg) for [Anonymous Symbol]
-    nanomodbus.o(.text.nmbs_write_single_register) refers to nanomodbus.o(.text.put_req_header) for put_req_header
-    nanomodbus.o(.text.nmbs_write_single_register) refers to nanomodbus.o(.rodata.str1.1) for .L.str
-    nanomodbus.o(.text.nmbs_write_single_register) refers to printf1.o(i.__0printf$1) for __2printf
-    nanomodbus.o(.text.nmbs_write_single_register) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.text.nmbs_write_single_register) refers to nanomodbus.o(.text.recv_write_single_register_res) for recv_write_single_register_res
     nanomodbus.o(.ARM.exidx.text.nmbs_write_single_register) refers to nanomodbus.o(.text.nmbs_write_single_register) for [Anonymous Symbol]
-    nanomodbus.o(.text.nmbs_write_multiple_coils) refers to nanomodbus.o(.text.put_req_header) for put_req_header
-    nanomodbus.o(.text.nmbs_write_multiple_coils) refers to nanomodbus.o(.rodata.str1.1) for .L.str.8
-    nanomodbus.o(.text.nmbs_write_multiple_coils) refers to printf1.o(i.__0printf$1) for __2printf
-    nanomodbus.o(.text.nmbs_write_multiple_coils) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.text.nmbs_write_multiple_coils) refers to nanomodbus.o(.text.recv_write_multiple_coils_res) for recv_write_multiple_coils_res
     nanomodbus.o(.ARM.exidx.text.nmbs_write_multiple_coils) refers to nanomodbus.o(.text.nmbs_write_multiple_coils) for [Anonymous Symbol]
-    nanomodbus.o(.text.nmbs_write_multiple_registers) refers to nanomodbus.o(.text.put_req_header) for put_req_header
-    nanomodbus.o(.text.nmbs_write_multiple_registers) refers to nanomodbus.o(.rodata.str1.1) for .L.str.8
-    nanomodbus.o(.text.nmbs_write_multiple_registers) refers to printf1.o(i.__0printf$1) for __2printf
-    nanomodbus.o(.text.nmbs_write_multiple_registers) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.text.nmbs_write_multiple_registers) refers to nanomodbus.o(.text.recv_write_multiple_registers_res) for recv_write_multiple_registers_res
     nanomodbus.o(.ARM.exidx.text.nmbs_write_multiple_registers) refers to nanomodbus.o(.text.nmbs_write_multiple_registers) for [Anonymous Symbol]
-    nanomodbus.o(.text.nmbs_read_file_record) refers to nanomodbus.o(.text.put_req_header) for put_req_header
-    nanomodbus.o(.text.nmbs_read_file_record) refers to nanomodbus.o(.rodata.str1.1) for .L.str.11
-    nanomodbus.o(.text.nmbs_read_file_record) refers to printf1.o(i.__0printf$1) for __2printf
-    nanomodbus.o(.text.nmbs_read_file_record) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.text.nmbs_read_file_record) refers to nanomodbus.o(.text.recv_read_file_record_res) for recv_read_file_record_res
     nanomodbus.o(.ARM.exidx.text.nmbs_read_file_record) refers to nanomodbus.o(.text.nmbs_read_file_record) for [Anonymous Symbol]
-    nanomodbus.o(.text.nmbs_write_file_record) refers to nanomodbus.o(.text.put_req_header) for put_req_header
-    nanomodbus.o(.text.nmbs_write_file_record) refers to nanomodbus.o(.rodata.str1.1) for .L.str.3
-    nanomodbus.o(.text.nmbs_write_file_record) refers to printf1.o(i.__0printf$1) for __2printf
-    nanomodbus.o(.text.nmbs_write_file_record) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.text.nmbs_write_file_record) refers to nanomodbus.o(.text.recv_write_file_record_res) for recv_write_file_record_res
     nanomodbus.o(.ARM.exidx.text.nmbs_write_file_record) refers to nanomodbus.o(.text.nmbs_write_file_record) for [Anonymous Symbol]
-    nanomodbus.o(.text.nmbs_read_write_registers) refers to nanomodbus.o(.text.put_req_header) for put_req_header
-    nanomodbus.o(.text.nmbs_read_write_registers) refers to printf1.o(i.__0printf$1) for __2printf
-    nanomodbus.o(.text.nmbs_read_write_registers) refers to nanomodbus.o(.rodata.str1.1) for .L.str.10
-    nanomodbus.o(.text.nmbs_read_write_registers) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.text.nmbs_read_write_registers) refers to nanomodbus.o(.text.recv_read_registers_res) for recv_read_registers_res
     nanomodbus.o(.ARM.exidx.text.nmbs_read_write_registers) refers to nanomodbus.o(.text.nmbs_read_write_registers) for [Anonymous Symbol]
     nanomodbus.o(.text.recv_read_registers_res) refers to nanomodbus.o(.text.recv_res_header) for recv_res_header
-    nanomodbus.o(.text.recv_read_registers_res) refers to nanomodbus.o(.rodata.str1.1) for .L.str.33
-    nanomodbus.o(.text.recv_read_registers_res) refers to printf1.o(i.__0printf$1) for __2printf
-    nanomodbus.o(.text.recv_read_registers_res) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.ARM.exidx.text.recv_read_registers_res) refers to nanomodbus.o(.text.recv_read_registers_res) for [Anonymous Symbol]
-    nanomodbus.o(.text.nmbs_read_device_identification_basic) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.text.nmbs_read_device_identification_basic) refers to nanomodbus.o(.text.recv_read_device_identification_res) for recv_read_device_identification_res
     nanomodbus.o(.ARM.exidx.text.nmbs_read_device_identification_basic) refers to nanomodbus.o(.text.nmbs_read_device_identification_basic) for [Anonymous Symbol]
-    nanomodbus.o(.text.nmbs_read_device_identification_regular) refers to nanomodbus.o(.text.put_req_header) for put_req_header
-    nanomodbus.o(.text.nmbs_read_device_identification_regular) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.text.nmbs_read_device_identification_regular) refers to nanomodbus.o(.text.recv_read_device_identification_res) for recv_read_device_identification_res
     nanomodbus.o(.ARM.exidx.text.nmbs_read_device_identification_regular) refers to nanomodbus.o(.text.nmbs_read_device_identification_regular) for [Anonymous Symbol]
-    nanomodbus.o(.text.nmbs_read_device_identification_extended) refers to nanomodbus.o(.text.put_req_header) for put_req_header
-    nanomodbus.o(.text.nmbs_read_device_identification_extended) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.text.nmbs_read_device_identification_extended) refers to nanomodbus.o(.text.recv_read_device_identification_res) for recv_read_device_identification_res
     nanomodbus.o(.ARM.exidx.text.nmbs_read_device_identification_extended) refers to nanomodbus.o(.text.nmbs_read_device_identification_extended) for [Anonymous Symbol]
-    nanomodbus.o(.text.nmbs_read_device_identification) refers to nanomodbus.o(.text.put_req_header) for put_req_header
-    nanomodbus.o(.text.nmbs_read_device_identification) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.text.nmbs_read_device_identification) refers to nanomodbus.o(.text.recv_read_device_identification_res) for recv_read_device_identification_res
     nanomodbus.o(.ARM.exidx.text.nmbs_read_device_identification) refers to nanomodbus.o(.text.nmbs_read_device_identification) for [Anonymous Symbol]
-    nanomodbus.o(.text.nmbs_send_raw_pdu) refers to printf1.o(i.__0printf$1) for __2printf
-    nanomodbus.o(.text.nmbs_send_raw_pdu) refers to nanomodbus.o(.rodata.str1.1) for .L.str.4
-    nanomodbus.o(.text.nmbs_send_raw_pdu) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.ARM.exidx.text.nmbs_send_raw_pdu) refers to nanomodbus.o(.text.nmbs_send_raw_pdu) for [Anonymous Symbol]
     nanomodbus.o(.text.nmbs_receive_raw_pdu_response) refers to nanomodbus.o(.text.recv_res_header) for recv_res_header
-    nanomodbus.o(.text.nmbs_receive_raw_pdu_response) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.ARM.exidx.text.nmbs_receive_raw_pdu_response) refers to nanomodbus.o(.text.nmbs_receive_raw_pdu_response) for [Anonymous Symbol]
     nanomodbus.o(.text.nmbs_strerror) refers to nanomodbus.o(.rodata.str1.1) for [Anonymous Symbol]
     nanomodbus.o(.ARM.exidx.text.nmbs_strerror) refers to nanomodbus.o(.text.nmbs_strerror) for [Anonymous Symbol]
     nanomodbus.o(.ARM.exidx.text.recv_msg_header) refers to nanomodbus.o(.text.recv_msg_header) for [Anonymous Symbol]
-    nanomodbus.o(.text.handle_read_file_record) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.text.handle_read_file_record) refers to nanomodbus.o(.text.recv_read_file_record_res) for recv_read_file_record_res
     nanomodbus.o(.text.handle_read_file_record) refers to nanomodbus.o(.text.send_exception_msg) for send_exception_msg
-    nanomodbus.o(.text.handle_read_file_record) refers to nanomodbus.o(.rodata.str1.1) for .L.str.11
-    nanomodbus.o(.text.handle_read_file_record) refers to printf1.o(i.__0printf$1) for __2printf
     nanomodbus.o(.text.handle_read_file_record) refers to nanomodbus.o(.text.put_res_header) for put_res_header
     nanomodbus.o(.text.handle_read_file_record) refers to memseta.o(.text) for __aeabi_memclr
     nanomodbus.o(.text.handle_read_file_record) refers to nanomodbus.o(.text.send_msg) for send_msg
     nanomodbus.o(.ARM.exidx.text.handle_read_file_record) refers to nanomodbus.o(.text.handle_read_file_record) for [Anonymous Symbol]
-    nanomodbus.o(.text.handle_write_file_record) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.text.handle_write_file_record) refers to nanomodbus.o(.text.recv_write_file_record_res) for recv_write_file_record_res
     nanomodbus.o(.text.handle_write_file_record) refers to nanomodbus.o(.text.send_exception_msg) for send_exception_msg
-    nanomodbus.o(.text.handle_write_file_record) refers to nanomodbus.o(.rodata.str1.1) for .L.str.3
-    nanomodbus.o(.text.handle_write_file_record) refers to printf1.o(i.__0printf$1) for __2printf
     nanomodbus.o(.text.handle_write_file_record) refers to nanomodbus.o(.text.send_msg) for send_msg
     nanomodbus.o(.ARM.exidx.text.handle_write_file_record) refers to nanomodbus.o(.text.handle_write_file_record) for [Anonymous Symbol]
-    nanomodbus.o(.text.handle_read_write_registers) refers to printf1.o(i.__0printf$1) for __2printf
-    nanomodbus.o(.text.handle_read_write_registers) refers to nanomodbus.o(.rodata.str1.1) for .L.str.4
-    nanomodbus.o(.text.handle_read_write_registers) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.text.handle_read_write_registers) refers to nanomodbus.o(.text.recv_write_multiple_registers_res) for recv_write_multiple_registers_res
     nanomodbus.o(.text.handle_read_write_registers) refers to nanomodbus.o(.text.send_exception_msg) for send_exception_msg
     nanomodbus.o(.text.handle_read_write_registers) refers to nanomodbus.o(.text.put_res_header) for put_res_header
     nanomodbus.o(.text.handle_read_write_registers) refers to nanomodbus.o(.text.send_msg) for send_msg
     nanomodbus.o(.ARM.exidx.text.handle_read_write_registers) refers to nanomodbus.o(.text.handle_read_write_registers) for [Anonymous Symbol]
-    nanomodbus.o(.text.send_exception_msg) refers to printf1.o(i.__0printf$1) for __2printf
-    nanomodbus.o(.text.send_exception_msg) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.ARM.exidx.text.send_exception_msg) refers to nanomodbus.o(.text.send_exception_msg) for [Anonymous Symbol]
-    nanomodbus.o(.text.handle_read_discrete) refers to nanomodbus.o(.rodata.str1.1) for .L.str.2
-    nanomodbus.o(.text.handle_read_discrete) refers to printf1.o(i.__0printf$1) for __2printf
-    nanomodbus.o(.text.handle_read_discrete) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.text.handle_read_discrete) refers to nanomodbus.o(.text.recv_read_discrete_res) for recv_read_discrete_res
     nanomodbus.o(.text.handle_read_discrete) refers to nanomodbus.o(.text.send_exception_msg) for send_exception_msg
     nanomodbus.o(.text.handle_read_discrete) refers to memseta.o(.text) for __aeabi_memclr4
     nanomodbus.o(.text.handle_read_discrete) refers to nanomodbus.o(.text.put_res_header) for put_res_header
     nanomodbus.o(.text.handle_read_discrete) refers to nanomodbus.o(.text.send_msg) for send_msg
     nanomodbus.o(.ARM.exidx.text.handle_read_discrete) refers to nanomodbus.o(.text.handle_read_discrete) for [Anonymous Symbol]
-    nanomodbus.o(.text.put_res_header) refers to printf1.o(i.__0printf$1) for __2printf
     nanomodbus.o(.ARM.exidx.text.put_res_header) refers to nanomodbus.o(.text.put_res_header) for [Anonymous Symbol]
     nanomodbus.o(.text.recv_read_discrete_res) refers to nanomodbus.o(.text.recv_res_header) for recv_res_header
-    nanomodbus.o(.text.recv_read_discrete_res) refers to nanomodbus.o(.rodata.str1.1) for .L.str.33
-    nanomodbus.o(.text.recv_read_discrete_res) refers to printf1.o(i.__0printf$1) for __2printf
-    nanomodbus.o(.text.recv_read_discrete_res) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.ARM.exidx.text.recv_read_discrete_res) refers to nanomodbus.o(.text.recv_read_discrete_res) for [Anonymous Symbol]
-    nanomodbus.o(.text.handle_read_registers) refers to nanomodbus.o(.rodata.str1.1) for .L.str.2
-    nanomodbus.o(.text.handle_read_registers) refers to printf1.o(i.__0printf$1) for __2printf
-    nanomodbus.o(.text.handle_read_registers) refers to putchar.o(i.putchar) for putchar
     nanomodbus.o(.text.handle_read_registers) refers to nanomodbus.o(.text.recv_read_registers_res) for recv_read_registers_res
     nanomodbus.o(.text.handle_read_registers) refers to nanomodbus.o(.text.send_exception_msg) for send_exception_msg
     nanomodbus.o(.text.handle_read_registers) refers to memseta.o(.text) for __aeabi_memclr4
@@ -1143,6 +1079,7 @@ Section Cross References
     uart_ring.o(.ARM.exidx.text.cb_consume) refers to uart_ring.o(.text.cb_consume) for [Anonymous Symbol]
     uart_ring.o(.ARM.exidx.text.cb_produce) refers to uart_ring.o(.text.cb_produce) for [Anonymous Symbol]
     uart_ring.o(.ARM.exidx.text.cb_unproduce) refers to uart_ring.o(.text.cb_unproduce) for [Anonymous Symbol]
+    mb_assert.o(.ARM.exidx.text.__mb_failure) refers to mb_assert.o(.text.__mb_failure) for [Anonymous Symbol]
     entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry10a.o(.ARM.Collect$$$$0000000D) for __rt_final_cpp
     entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry11a.o(.ARM.Collect$$$$0000000F) for __rt_final_exit
     entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry7b.o(.ARM.Collect$$$$00000008) for _main_clock
@@ -1150,8 +1087,10 @@ Section Cross References
     entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry9a.o(.ARM.Collect$$$$0000000B) for _main_init
     entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry5.o(.ARM.Collect$$$$00000004) for _main_scatterload
     entry.o(.ARM.Collect$$$$00000000) refers (Special) to entry2.o(.ARM.Collect$$$$00000001) for _main_stk
-    putchar.o(i.putchar) refers to usart.o(.text.fputc) for fputc
-    putchar.o(i.putchar) refers to stdout.o(.data) for __stdout
+    puts.o(i.puts) refers to usart.o(.text.fputc) for fputc
+    puts.o(i.puts) refers to stdout.o(.data) for __stdout
+    puts_e.o(.text) refers to usart.o(.text.fputc) for fputc
+    puts_e.o(.text) refers to stdout.o(.data) for __stdout
     uldiv.o(.text) refers to llushr.o(.text) for __aeabi_llsr
     uldiv.o(.text) refers to llshl.o(.text) for __aeabi_llsl
     printfb.o(i.__0fprintf$bare) refers to printfb.o(i._printf_core) for _printf_core
@@ -2344,20 +2283,45 @@ Removing Unused input sections from the image.
     Removing system_stm32u3xx.o(.ARM.exidx.text.SystemInit), (8 bytes).
     Removing system_stm32u3xx.o(.ARM.exidx.text.SystemCoreClockUpdate), (8 bytes).
     Removing modbus.o(.text), (0 bytes).
+    Removing modbus.o(.text._reg_set), (6 bytes).
+    Removing modbus.o(.ARM.exidx.text._reg_set), (8 bytes).
+    Removing modbus.o(.text._reg_get), (6 bytes).
+    Removing modbus.o(.ARM.exidx.text._reg_get), (8 bytes).
+    Removing modbus.o(.text._get_bit), (18 bytes).
+    Removing modbus.o(.ARM.exidx.text._get_bit), (8 bytes).
+    Removing modbus.o(.text._set_bit), (36 bytes).
+    Removing modbus.o(.ARM.exidx.text._set_bit), (8 bytes).
+    Removing modbus.o(.text.mb_coil_set), (48 bytes).
+    Removing modbus.o(.ARM.exidx.text.mb_coil_set), (8 bytes).
+    Removing modbus.o(.text.mb_coil_get), (28 bytes).
+    Removing modbus.o(.ARM.exidx.text.mb_coil_get), (8 bytes).
+    Removing modbus.o(.text.mb_discrete_input_set), (48 bytes).
+    Removing modbus.o(.ARM.exidx.text.mb_discrete_input_set), (8 bytes).
+    Removing modbus.o(.text.mb_discrete_input_get), (28 bytes).
+    Removing modbus.o(.ARM.exidx.text.mb_discrete_input_get), (8 bytes).
+    Removing modbus.o(.text.mb_input_reg_set), (14 bytes).
+    Removing modbus.o(.ARM.exidx.text.mb_input_reg_set), (8 bytes).
+    Removing modbus.o(.text.mb_input_reg_get), (14 bytes).
+    Removing modbus.o(.ARM.exidx.text.mb_input_reg_get), (8 bytes).
+    Removing modbus.o(.text.mb_holding_reg_set), (14 bytes).
+    Removing modbus.o(.ARM.exidx.text.mb_holding_reg_set), (8 bytes).
+    Removing modbus.o(.text.mb_holding_reg_get), (14 bytes).
+    Removing modbus.o(.ARM.exidx.text.mb_holding_reg_get), (8 bytes).
+    Removing modbus.o(.ARM.exidx.text.Modbus_test), (8 bytes).
     Removing modbus.o(.text.onError), (2 bytes).
     Removing modbus.o(.ARM.exidx.text.onError), (8 bytes).
+    Removing modbus.o(.ARM.exidx.text.Modbus_Init), (8 bytes).
+    Removing modbus.o(.ARM.exidx.text.read_serial), (8 bytes).
+    Removing modbus.o(.ARM.exidx.text.write_serial), (8 bytes).
     Removing modbus.o(.ARM.exidx.text.handle_read_coils), (8 bytes).
+    Removing modbus.o(.ARM.exidx.text.handle_read_discrete_inputs), (8 bytes).
     Removing modbus.o(.ARM.exidx.text.handle_write_multiple_coils), (8 bytes).
     Removing modbus.o(.ARM.exidx.text.handle_write_single_coil), (8 bytes).
-    Removing modbus.o(.ARM.exidx.text.handle_read_discrete_inputs), (8 bytes).
     Removing modbus.o(.ARM.exidx.text.handle_read_holding_registers), (8 bytes).
     Removing modbus.o(.ARM.exidx.text.handle_read_input_registers), (8 bytes).
     Removing modbus.o(.ARM.exidx.text.handle_write_multiple_registers), (8 bytes).
     Removing modbus.o(.ARM.exidx.text.handle_write_single_register), (8 bytes).
-    Removing modbus.o(.ARM.exidx.text.NMBS_init), (8 bytes).
-    Removing modbus.o(.ARM.exidx.text.read_serial), (8 bytes).
-    Removing modbus.o(.ARM.exidx.text.write_serial), (8 bytes).
-    Removing modbus.o(.ARM.exidx.text.NMBS_tasks), (8 bytes).
+    Removing modbus.o(.ARM.exidx.text.Modbus_Process), (8 bytes).
     Removing modbus.o(.ARM.exidx.text.HAL_UART_RxCpltCallback), (8 bytes).
     Removing nanomodbus.o(.text), (0 bytes).
     Removing nanomodbus.o(.text.nmbs_create), (118 bytes).
@@ -2390,45 +2354,43 @@ Removing Unused input sections from the image.
     Removing nanomodbus.o(.ARM.exidx.text.nmbs_client_create), (8 bytes).
     Removing nanomodbus.o(.text.nmbs_read_coils), (24 bytes).
     Removing nanomodbus.o(.ARM.exidx.text.nmbs_read_coils), (8 bytes).
-    Removing nanomodbus.o(.text.read_discrete), (350 bytes).
+    Removing nanomodbus.o(.text.read_discrete), (318 bytes).
     Removing nanomodbus.o(.ARM.exidx.text.read_discrete), (8 bytes).
     Removing nanomodbus.o(.text.nmbs_read_discrete_inputs), (24 bytes).
     Removing nanomodbus.o(.ARM.exidx.text.nmbs_read_discrete_inputs), (8 bytes).
     Removing nanomodbus.o(.text.nmbs_read_holding_registers), (24 bytes).
     Removing nanomodbus.o(.ARM.exidx.text.nmbs_read_holding_registers), (8 bytes).
-    Removing nanomodbus.o(.text.read_registers), (368 bytes).
+    Removing nanomodbus.o(.text.read_registers), (326 bytes).
     Removing nanomodbus.o(.ARM.exidx.text.read_registers), (8 bytes).
     Removing nanomodbus.o(.text.nmbs_read_input_registers), (24 bytes).
     Removing nanomodbus.o(.ARM.exidx.text.nmbs_read_input_registers), (8 bytes).
-    Removing nanomodbus.o(.text.nmbs_write_single_coil), (332 bytes).
+    Removing nanomodbus.o(.text.nmbs_write_single_coil), (300 bytes).
     Removing nanomodbus.o(.ARM.exidx.text.nmbs_write_single_coil), (8 bytes).
-    Removing nanomodbus.o(.text.put_req_header), (176 bytes).
-    Removing nanomodbus.o(.ARM.exidx.text.put_req_header), (8 bytes).
     Removing nanomodbus.o(.ARM.exidx.text.send_msg), (8 bytes).
-    Removing nanomodbus.o(.text.nmbs_write_single_register), (312 bytes).
+    Removing nanomodbus.o(.text.nmbs_write_single_register), (292 bytes).
     Removing nanomodbus.o(.ARM.exidx.text.nmbs_write_single_register), (8 bytes).
-    Removing nanomodbus.o(.text.nmbs_write_multiple_coils), (436 bytes).
+    Removing nanomodbus.o(.text.nmbs_write_multiple_coils), (540 bytes).
     Removing nanomodbus.o(.ARM.exidx.text.nmbs_write_multiple_coils), (8 bytes).
-    Removing nanomodbus.o(.text.nmbs_write_multiple_registers), (478 bytes).
+    Removing nanomodbus.o(.text.nmbs_write_multiple_registers), (634 bytes).
     Removing nanomodbus.o(.ARM.exidx.text.nmbs_write_multiple_registers), (8 bytes).
-    Removing nanomodbus.o(.text.nmbs_read_file_record), (406 bytes).
+    Removing nanomodbus.o(.text.nmbs_read_file_record), (312 bytes).
     Removing nanomodbus.o(.ARM.exidx.text.nmbs_read_file_record), (8 bytes).
-    Removing nanomodbus.o(.text.nmbs_write_file_record), (704 bytes).
+    Removing nanomodbus.o(.text.nmbs_write_file_record), (628 bytes).
     Removing nanomodbus.o(.ARM.exidx.text.nmbs_write_file_record), (8 bytes).
-    Removing nanomodbus.o(.text.nmbs_read_write_registers), (604 bytes).
+    Removing nanomodbus.o(.text.nmbs_read_write_registers), (642 bytes).
     Removing nanomodbus.o(.ARM.exidx.text.nmbs_read_write_registers), (8 bytes).
     Removing nanomodbus.o(.ARM.exidx.text.recv_read_registers_res), (8 bytes).
-    Removing nanomodbus.o(.text.nmbs_read_device_identification_basic), (382 bytes).
+    Removing nanomodbus.o(.text.nmbs_read_device_identification_basic), (370 bytes).
     Removing nanomodbus.o(.ARM.exidx.text.nmbs_read_device_identification_basic), (8 bytes).
-    Removing nanomodbus.o(.text.nmbs_read_device_identification_regular), (394 bytes).
+    Removing nanomodbus.o(.text.nmbs_read_device_identification_regular), (382 bytes).
     Removing nanomodbus.o(.ARM.exidx.text.nmbs_read_device_identification_regular), (8 bytes).
-    Removing nanomodbus.o(.text.nmbs_read_device_identification_extended), (438 bytes).
+    Removing nanomodbus.o(.text.nmbs_read_device_identification_extended), (426 bytes).
     Removing nanomodbus.o(.ARM.exidx.text.nmbs_read_device_identification_extended), (8 bytes).
-    Removing nanomodbus.o(.text.nmbs_read_device_identification), (322 bytes).
+    Removing nanomodbus.o(.text.nmbs_read_device_identification), (314 bytes).
     Removing nanomodbus.o(.ARM.exidx.text.nmbs_read_device_identification), (8 bytes).
-    Removing nanomodbus.o(.text.nmbs_send_raw_pdu), (344 bytes).
+    Removing nanomodbus.o(.text.nmbs_send_raw_pdu), (450 bytes).
     Removing nanomodbus.o(.ARM.exidx.text.nmbs_send_raw_pdu), (8 bytes).
-    Removing nanomodbus.o(.text.nmbs_receive_raw_pdu_response), (466 bytes).
+    Removing nanomodbus.o(.text.nmbs_receive_raw_pdu_response), (474 bytes).
     Removing nanomodbus.o(.ARM.exidx.text.nmbs_receive_raw_pdu_response), (8 bytes).
     Removing nanomodbus.o(.text.nmbs_strerror), (88 bytes).
     Removing nanomodbus.o(.ARM.exidx.text.nmbs_strerror), (8 bytes).
@@ -2441,8 +2403,8 @@ Removing Unused input sections from the image.
     Removing nanomodbus.o(.ARM.exidx.text.put_res_header), (8 bytes).
     Removing nanomodbus.o(.ARM.exidx.text.recv_read_discrete_res), (8 bytes).
     Removing nanomodbus.o(.ARM.exidx.text.handle_read_registers), (8 bytes).
+    Removing nanomodbus.o(.rodata.str1.1), (333 bytes).
     Removing uart_ring.o(.text), (0 bytes).
-    Removing uart_ring.o(.text.cb_init), (282 bytes).
     Removing uart_ring.o(.ARM.exidx.text.cb_init), (8 bytes).
     Removing uart_ring.o(.ARM.exidx.text.cb_is_empty), (8 bytes).
     Removing uart_ring.o(.text.cb_is_full), (24 bytes).
@@ -2455,6 +2417,9 @@ Removing Unused input sections from the image.
     Removing uart_ring.o(.ARM.exidx.text.cb_produce), (8 bytes).
     Removing uart_ring.o(.text.cb_unproduce), (30 bytes).
     Removing uart_ring.o(.ARM.exidx.text.cb_unproduce), (8 bytes).
+    Removing mb_assert.o(.text), (0 bytes).
+    Removing mb_assert.o(.text.__mb_failure), (6 bytes).
+    Removing mb_assert.o(.ARM.exidx.text.__mb_failure), (8 bytes).
     Removing dadd.o(.text), (334 bytes).
     Removing dmul.o(.text), (228 bytes).
     Removing ddiv.o(.text), (222 bytes).
@@ -2462,7 +2427,7 @@ Removing Unused input sections from the image.
     Removing cdrcmple.o(.text), (48 bytes).
     Removing depilogue.o(.text), (186 bytes).
 
-1042 unused section(s) (total 54946 bytes) removed from the image.
+1068 unused section(s) (total 55277 bytes) removed from the image.
 
 ==============================================================================
 
@@ -2503,7 +2468,8 @@ Image Symbol Table
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printf8.o ABSOLUTE
     ../clib/microlib/printf/printf.c         0x00000000   Number         0  printfa.o ABSOLUTE
     ../clib/microlib/printf/stubs.s          0x00000000   Number         0  printfstubs.o ABSOLUTE
-    ../clib/microlib/stdio/putchar.c         0x00000000   Number         0  putchar.o ABSOLUTE
+    ../clib/microlib/stdio/puts.c            0x00000000   Number         0  puts.o ABSOLUTE
+    ../clib/microlib/stdio/puts.c            0x00000000   Number         0  puts_e.o ABSOLUTE
     ../clib/microlib/stdio/streams.c         0x00000000   Number         0  stdout.o ABSOLUTE
     ../clib/microlib/string/memcmp.c         0x00000000   Number         0  memcmp.o ABSOLUTE
     ../clib/microlib/string/memcpy.c         0x00000000   Number         0  memcpya.o ABSOLUTE
@@ -2522,6 +2488,7 @@ Image Symbol Table
     handlers.s                               0x00000000   Number         0  handlers.o ABSOLUTE
     init.s                                   0x00000000   Number         0  init.o ABSOLUTE
     main.c                                   0x00000000   Number         0  main.o ABSOLUTE
+    mb_assert.c                              0x00000000   Number         0  mb_assert.o ABSOLUTE
     modbus.c                                 0x00000000   Number         0  modbus.o ABSOLUTE
     nanomodbus.c                             0x00000000   Number         0  nanomodbus.o ABSOLUTE
     startup_stm32u385xx.s                    0x00000000   Number         0  startup_stm32u385xx.o ABSOLUTE
@@ -2628,125 +2595,133 @@ Image Symbol Table
     [Anonymous Symbol]                       0x08002b48   Section        0  usart.o(.text.MX_USART1_UART_Init)
     [Anonymous Symbol]                       0x08002bcc   Section        0  usb.o(.text.MX_USB_PCD_Init)
     [Anonymous Symbol]                       0x08002c08   Section        0  stm32u3xx_it.o(.text.MemManage_Handler)
-    [Anonymous Symbol]                       0x08002c0c   Section        0  modbus.o(.text.NMBS_init)
-    [Anonymous Symbol]                       0x08002cd8   Section        0  modbus.o(.text.NMBS_tasks)
-    [Anonymous Symbol]                       0x08002cf0   Section        0  stm32u3xx_it.o(.text.NMI_Handler)
-    [Anonymous Symbol]                       0x08002cf4   Section        0  stm32u3xx_it.o(.text.PendSV_Handler)
-    [Anonymous Symbol]                       0x08002cf8   Section        0  stm32u3xx_it.o(.text.SVC_Handler)
-    [Anonymous Symbol]                       0x08002cfc   Section        0  stm32u3xx_it.o(.text.SysTick_Handler)
-    [Anonymous Symbol]                       0x08002d00   Section        0  main.o(.text.SystemClock_Config)
-    [Anonymous Symbol]                       0x08002da4   Section        0  system_stm32u3xx.o(.text.SystemCoreClockUpdate)
-    [Anonymous Symbol]                       0x08002e20   Section        0  system_stm32u3xx.o(.text.SystemInit)
-    [Anonymous Symbol]                       0x08002e34   Section        0  stm32u3xx_hal_uart.o(.text.UART_AdvFeatureConfig)
-    [Anonymous Symbol]                       0x08002f1c   Section        0  stm32u3xx_hal_uart.o(.text.UART_CheckIdleState)
-    UART_DMAAbortOnError                     0x08003089   Thumb Code     6  stm32u3xx_hal_uart.o(.text.UART_DMAAbortOnError)
-    [Anonymous Symbol]                       0x08003088   Section        0  stm32u3xx_hal_uart.o(.text.UART_DMAAbortOnError)
-    UART_RxISR_16BIT                         0x08003091   Thumb Code   434  stm32u3xx_hal_uart.o(.text.UART_RxISR_16BIT)
-    [Anonymous Symbol]                       0x08003090   Section        0  stm32u3xx_hal_uart.o(.text.UART_RxISR_16BIT)
-    UART_RxISR_16BIT_FIFOEN                  0x08003245   Thumb Code   798  stm32u3xx_hal_uart.o(.text.UART_RxISR_16BIT_FIFOEN)
-    [Anonymous Symbol]                       0x08003244   Section        0  stm32u3xx_hal_uart.o(.text.UART_RxISR_16BIT_FIFOEN)
-    UART_RxISR_8BIT                          0x08003565   Thumb Code   438  stm32u3xx_hal_uart.o(.text.UART_RxISR_8BIT)
-    [Anonymous Symbol]                       0x08003564   Section        0  stm32u3xx_hal_uart.o(.text.UART_RxISR_8BIT)
-    UART_RxISR_8BIT_FIFOEN                   0x0800371d   Thumb Code   802  stm32u3xx_hal_uart.o(.text.UART_RxISR_8BIT_FIFOEN)
-    [Anonymous Symbol]                       0x0800371c   Section        0  stm32u3xx_hal_uart.o(.text.UART_RxISR_8BIT_FIFOEN)
-    [Anonymous Symbol]                       0x08003a40   Section        0  stm32u3xx_hal_uart.o(.text.UART_SetConfig)
-    [Anonymous Symbol]                       0x08003bf8   Section        0  stm32u3xx_hal_uart.o(.text.UART_Start_Receive_IT)
-    [Anonymous Symbol]                       0x08003e5c   Section        0  stm32u3xx_hal_uart.o(.text.UART_WaitOnFlagUntilTimeout)
-    [Anonymous Symbol]                       0x08004190   Section        0  stm32u3xx_it.o(.text.USART1_IRQHandler)
-    [Anonymous Symbol]                       0x0800419c   Section        0  stm32u3xx_ll_usb.o(.text.USB_DevInit)
-    [Anonymous Symbol]                       0x080041bc   Section        0  stm32u3xx_ll_usb.o(.text.USB_DisableGlobalInt)
-    [Anonymous Symbol]                       0x080041d0   Section        0  stm32u3xx_it.o(.text.UsageFault_Handler)
-    [Anonymous Symbol]                       0x080041d4   Section        0  uart_ring.o(.text.cb_consume)
-    [Anonymous Symbol]                       0x080041fc   Section        0  uart_ring.o(.text.cb_is_empty)
-    [Anonymous Symbol]                       0x0800420c   Section        0  uart_ring.o(.text.cb_produce)
-    flush                                    0x08004249   Thumb Code    16  nanomodbus.o(.text.flush)
-    [Anonymous Symbol]                       0x08004248   Section        0  nanomodbus.o(.text.flush)
-    [Anonymous Symbol]                       0x08004258   Section        0  usart.o(.text.fputc)
-    [Anonymous Symbol]                       0x08004278   Section        0  modbus.o(.text.handle_read_coils)
-    handle_read_discrete                     0x080043fd   Thumb Code   618  nanomodbus.o(.text.handle_read_discrete)
-    [Anonymous Symbol]                       0x080043fc   Section        0  nanomodbus.o(.text.handle_read_discrete)
-    [Anonymous Symbol]                       0x08004668   Section        0  modbus.o(.text.handle_read_discrete_inputs)
-    handle_read_file_record                  0x080047ed   Thumb Code  1856  nanomodbus.o(.text.handle_read_file_record)
-    [Anonymous Symbol]                       0x080047ec   Section        0  nanomodbus.o(.text.handle_read_file_record)
-    [Anonymous Symbol]                       0x08004f2c   Section        0  modbus.o(.text.handle_read_holding_registers)
-    [Anonymous Symbol]                       0x08004fc0   Section        0  modbus.o(.text.handle_read_input_registers)
-    handle_read_registers                    0x08005055   Thumb Code   624  nanomodbus.o(.text.handle_read_registers)
-    [Anonymous Symbol]                       0x08005054   Section        0  nanomodbus.o(.text.handle_read_registers)
-    handle_read_write_registers              0x080052c5   Thumb Code  1044  nanomodbus.o(.text.handle_read_write_registers)
-    [Anonymous Symbol]                       0x080052c4   Section        0  nanomodbus.o(.text.handle_read_write_registers)
-    handle_write_file_record                 0x08005701   Thumb Code  1076  nanomodbus.o(.text.handle_write_file_record)
-    [Anonymous Symbol]                       0x08005700   Section        0  nanomodbus.o(.text.handle_write_file_record)
-    [Anonymous Symbol]                       0x08005b34   Section        0  modbus.o(.text.handle_write_multiple_coils)
-    [Anonymous Symbol]                       0x08005ce0   Section        0  modbus.o(.text.handle_write_multiple_registers)
-    [Anonymous Symbol]                       0x08005d74   Section        0  modbus.o(.text.handle_write_single_coil)
-    [Anonymous Symbol]                       0x08005da8   Section        0  modbus.o(.text.handle_write_single_register)
-    [Anonymous Symbol]                       0x08005dc0   Section        0  main.o(.text.main)
-    [Anonymous Symbol]                       0x08005de4   Section        0  nanomodbus.o(.text.nmbs_callbacks_create)
-    [Anonymous Symbol]                       0x08005dfc   Section        0  nanomodbus.o(.text.nmbs_crc_calc)
-    [Anonymous Symbol]                       0x08005f40   Section        0  nanomodbus.o(.text.nmbs_platform_conf_create)
-    [Anonymous Symbol]                       0x08005f6c   Section        0  nanomodbus.o(.text.nmbs_server_create)
-    [Anonymous Symbol]                       0x08006024   Section        0  nanomodbus.o(.text.nmbs_server_poll)
-    [Anonymous Symbol]                       0x08006de0   Section        0  nanomodbus.o(.text.nmbs_set_byte_timeout)
-    [Anonymous Symbol]                       0x08006de8   Section        0  nanomodbus.o(.text.nmbs_set_read_timeout)
-    put_res_header                           0x08006df1   Thumb Code   108  nanomodbus.o(.text.put_res_header)
-    [Anonymous Symbol]                       0x08006df0   Section        0  nanomodbus.o(.text.put_res_header)
-    [Anonymous Symbol]                       0x08006e84   Section        0  modbus.o(.text.read_serial)
-    recv                                     0x08006f1d   Thumb Code   102  nanomodbus.o(.text.recv)
-    [Anonymous Symbol]                       0x08006f1c   Section        0  nanomodbus.o(.text.recv)
-    recv_msg_footer                          0x08006f85   Thumb Code   182  nanomodbus.o(.text.recv_msg_footer)
-    [Anonymous Symbol]                       0x08006f84   Section        0  nanomodbus.o(.text.recv_msg_footer)
-    recv_msg_header                          0x0800703d   Thumb Code   584  nanomodbus.o(.text.recv_msg_header)
-    [Anonymous Symbol]                       0x0800703c   Section        0  nanomodbus.o(.text.recv_msg_header)
-    [Anonymous Symbol]                       0x08007284   Section        0  nanomodbus.o(.text.recv_read_device_identification_res)
-    recv_read_discrete_res                   0x080074bd   Thumb Code   480  nanomodbus.o(.text.recv_read_discrete_res)
-    [Anonymous Symbol]                       0x080074bc   Section        0  nanomodbus.o(.text.recv_read_discrete_res)
-    [Anonymous Symbol]                       0x0800769c   Section        0  nanomodbus.o(.text.recv_read_file_record_res)
-    recv_read_registers_res                  0x08007881   Thumb Code   504  nanomodbus.o(.text.recv_read_registers_res)
-    [Anonymous Symbol]                       0x08007880   Section        0  nanomodbus.o(.text.recv_read_registers_res)
-    recv_res_header                          0x08007a79   Thumb Code   268  nanomodbus.o(.text.recv_res_header)
-    [Anonymous Symbol]                       0x08007a78   Section        0  nanomodbus.o(.text.recv_res_header)
-    [Anonymous Symbol]                       0x08007bd8   Section        0  nanomodbus.o(.text.recv_write_file_record_res)
-    [Anonymous Symbol]                       0x08007e10   Section        0  nanomodbus.o(.text.recv_write_multiple_coils_res)
-    [Anonymous Symbol]                       0x08007f80   Section        0  nanomodbus.o(.text.recv_write_multiple_registers_res)
-    [Anonymous Symbol]                       0x080080f0   Section        0  nanomodbus.o(.text.recv_write_single_coil_res)
-    [Anonymous Symbol]                       0x08008260   Section        0  nanomodbus.o(.text.recv_write_single_register_res)
-    send_exception_msg                       0x080083d1   Thumb Code   228  nanomodbus.o(.text.send_exception_msg)
-    [Anonymous Symbol]                       0x080083d0   Section        0  nanomodbus.o(.text.send_exception_msg)
-    send_msg                                 0x080084e1   Thumb Code   126  nanomodbus.o(.text.send_msg)
-    [Anonymous Symbol]                       0x080084e0   Section        0  nanomodbus.o(.text.send_msg)
-    [Anonymous Symbol]                       0x08008560   Section        0  modbus.o(.text.write_serial)
-    i.__0printf$1                            0x0800858c   Section        0  printf1.o(i.__0printf$1)
-    i.__scatterload_copy                     0x080085ac   Section       14  handlers.o(i.__scatterload_copy)
-    i.__scatterload_null                     0x080085ba   Section        2  handlers.o(i.__scatterload_null)
-    i.__scatterload_zeroinit                 0x080085bc   Section       14  handlers.o(i.__scatterload_zeroinit)
-    _printf_core                             0x080085cd   Thumb Code   336  printf1.o(i._printf_core)
-    i._printf_core                           0x080085cc   Section        0  printf1.o(i._printf_core)
-    i.putchar                                0x08008720   Section        0  putchar.o(i.putchar)
-    .Lswitch.table.HAL_GPIO_DeInit           0x0800872c   Data          28  stm32u3xx_hal_gpio.o(.rodata..Lswitch.table.HAL_GPIO_DeInit)
-    UARTEx_SetNbDataToProcess.numerator      0x08008778   Data           8  stm32u3xx_hal_uart_ex.o(.rodata.cst8)
-    [Anonymous Symbol]                       0x08008778   Section        0  stm32u3xx_hal_uart_ex.o(.rodata.cst8)
-    UARTEx_SetNbDataToProcess.denominator    0x08008780   Data           8  stm32u3xx_hal_uart_ex.o(.rodata.cst8)
-    [Anonymous Symbol]                       0x08008788   Section        0  nanomodbus.o(.rodata.str1.1)
-    .L.str.33                                0x08008792   Data           6  nanomodbus.o(.rodata.str1.1)
-    .L.str.32                                0x08008798   Data           7  nanomodbus.o(.rodata.str1.1)
-    .L.str.7                                 0x0800879f   Data          16  nanomodbus.o(.rodata.str1.1)
-    .L.str.6                                 0x080087af   Data          11  nanomodbus.o(.rodata.str1.1)
-    .L.str.1                                 0x080087ba   Data          15  nanomodbus.o(.rodata.str1.1)
-    .L.str.4                                 0x080087c5   Data           4  nanomodbus.o(.rodata.str1.1)
-    .L.str.11                                0x080087c9   Data          23  nanomodbus.o(.rodata.str1.1)
-    .L.str.3                                 0x080087e0   Data          24  nanomodbus.o(.rodata.str1.1)
-    .L.str.8                                 0x080087e6   Data          16  nanomodbus.o(.rodata.str1.1)
-    .L.str.10                                0x080087f8   Data           6  nanomodbus.o(.rodata.str1.1)
-    .L.str.9                                 0x080087fe   Data           7  nanomodbus.o(.rodata.str1.1)
-    .L.str                                   0x08008805   Data          14  nanomodbus.o(.rodata.str1.1)
-    .L.str.2                                 0x08008813   Data          10  nanomodbus.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x08002c0c   Section        0  modbus.o(.text.Modbus_Init)
+    [Anonymous Symbol]                       0x08002ce4   Section        0  modbus.o(.text.Modbus_Process)
+    [Anonymous Symbol]                       0x08002d04   Section        0  modbus.o(.text.Modbus_test)
+    [Anonymous Symbol]                       0x08002e34   Section        0  stm32u3xx_it.o(.text.NMI_Handler)
+    [Anonymous Symbol]                       0x08002e38   Section        0  stm32u3xx_it.o(.text.PendSV_Handler)
+    [Anonymous Symbol]                       0x08002e3c   Section        0  stm32u3xx_it.o(.text.SVC_Handler)
+    [Anonymous Symbol]                       0x08002e40   Section        0  stm32u3xx_it.o(.text.SysTick_Handler)
+    [Anonymous Symbol]                       0x08002e44   Section        0  main.o(.text.SystemClock_Config)
+    [Anonymous Symbol]                       0x08002ee8   Section        0  system_stm32u3xx.o(.text.SystemCoreClockUpdate)
+    [Anonymous Symbol]                       0x08002f64   Section        0  system_stm32u3xx.o(.text.SystemInit)
+    [Anonymous Symbol]                       0x08002f78   Section        0  stm32u3xx_hal_uart.o(.text.UART_AdvFeatureConfig)
+    [Anonymous Symbol]                       0x08003060   Section        0  stm32u3xx_hal_uart.o(.text.UART_CheckIdleState)
+    UART_DMAAbortOnError                     0x080031cd   Thumb Code     6  stm32u3xx_hal_uart.o(.text.UART_DMAAbortOnError)
+    [Anonymous Symbol]                       0x080031cc   Section        0  stm32u3xx_hal_uart.o(.text.UART_DMAAbortOnError)
+    UART_RxISR_16BIT                         0x080031d5   Thumb Code   434  stm32u3xx_hal_uart.o(.text.UART_RxISR_16BIT)
+    [Anonymous Symbol]                       0x080031d4   Section        0  stm32u3xx_hal_uart.o(.text.UART_RxISR_16BIT)
+    UART_RxISR_16BIT_FIFOEN                  0x08003389   Thumb Code   798  stm32u3xx_hal_uart.o(.text.UART_RxISR_16BIT_FIFOEN)
+    [Anonymous Symbol]                       0x08003388   Section        0  stm32u3xx_hal_uart.o(.text.UART_RxISR_16BIT_FIFOEN)
+    UART_RxISR_8BIT                          0x080036a9   Thumb Code   438  stm32u3xx_hal_uart.o(.text.UART_RxISR_8BIT)
+    [Anonymous Symbol]                       0x080036a8   Section        0  stm32u3xx_hal_uart.o(.text.UART_RxISR_8BIT)
+    UART_RxISR_8BIT_FIFOEN                   0x08003861   Thumb Code   802  stm32u3xx_hal_uart.o(.text.UART_RxISR_8BIT_FIFOEN)
+    [Anonymous Symbol]                       0x08003860   Section        0  stm32u3xx_hal_uart.o(.text.UART_RxISR_8BIT_FIFOEN)
+    [Anonymous Symbol]                       0x08003b84   Section        0  stm32u3xx_hal_uart.o(.text.UART_SetConfig)
+    [Anonymous Symbol]                       0x08003d3c   Section        0  stm32u3xx_hal_uart.o(.text.UART_Start_Receive_IT)
+    [Anonymous Symbol]                       0x08003fa0   Section        0  stm32u3xx_hal_uart.o(.text.UART_WaitOnFlagUntilTimeout)
+    [Anonymous Symbol]                       0x080042d4   Section        0  stm32u3xx_it.o(.text.USART1_IRQHandler)
+    [Anonymous Symbol]                       0x080042e0   Section        0  stm32u3xx_ll_usb.o(.text.USB_DevInit)
+    [Anonymous Symbol]                       0x08004300   Section        0  stm32u3xx_ll_usb.o(.text.USB_DisableGlobalInt)
+    [Anonymous Symbol]                       0x08004314   Section        0  stm32u3xx_it.o(.text.UsageFault_Handler)
+    [Anonymous Symbol]                       0x08004318   Section        0  uart_ring.o(.text.cb_consume)
+    [Anonymous Symbol]                       0x08004340   Section        0  uart_ring.o(.text.cb_init)
+    [Anonymous Symbol]                       0x0800445c   Section        0  uart_ring.o(.text.cb_is_empty)
+    [Anonymous Symbol]                       0x0800446c   Section        0  uart_ring.o(.text.cb_produce)
+    flush                                    0x080044a9   Thumb Code    16  nanomodbus.o(.text.flush)
+    [Anonymous Symbol]                       0x080044a8   Section        0  nanomodbus.o(.text.flush)
+    [Anonymous Symbol]                       0x080044b8   Section        0  usart.o(.text.fputc)
+    handle_read_coils                        0x080044d9   Thumb Code   394  modbus.o(.text.handle_read_coils)
+    [Anonymous Symbol]                       0x080044d8   Section        0  modbus.o(.text.handle_read_coils)
+    handle_read_discrete                     0x08004665   Thumb Code   720  nanomodbus.o(.text.handle_read_discrete)
+    [Anonymous Symbol]                       0x08004664   Section        0  nanomodbus.o(.text.handle_read_discrete)
+    handle_read_discrete_inputs              0x08004935   Thumb Code   394  modbus.o(.text.handle_read_discrete_inputs)
+    [Anonymous Symbol]                       0x08004934   Section        0  modbus.o(.text.handle_read_discrete_inputs)
+    handle_read_file_record                  0x08004ac1   Thumb Code  1852  nanomodbus.o(.text.handle_read_file_record)
+    [Anonymous Symbol]                       0x08004ac0   Section        0  nanomodbus.o(.text.handle_read_file_record)
+    handle_read_holding_registers            0x080051fd   Thumb Code   148  modbus.o(.text.handle_read_holding_registers)
+    [Anonymous Symbol]                       0x080051fc   Section        0  modbus.o(.text.handle_read_holding_registers)
+    handle_read_input_registers              0x08005291   Thumb Code   148  modbus.o(.text.handle_read_input_registers)
+    [Anonymous Symbol]                       0x08005290   Section        0  modbus.o(.text.handle_read_input_registers)
+    handle_read_registers                    0x08005325   Thumb Code   800  nanomodbus.o(.text.handle_read_registers)
+    [Anonymous Symbol]                       0x08005324   Section        0  nanomodbus.o(.text.handle_read_registers)
+    handle_read_write_registers              0x08005645   Thumb Code  1394  nanomodbus.o(.text.handle_read_write_registers)
+    [Anonymous Symbol]                       0x08005644   Section        0  nanomodbus.o(.text.handle_read_write_registers)
+    handle_write_file_record                 0x08005bb9   Thumb Code  1044  nanomodbus.o(.text.handle_write_file_record)
+    [Anonymous Symbol]                       0x08005bb8   Section        0  nanomodbus.o(.text.handle_write_file_record)
+    handle_write_multiple_coils              0x08005fcd   Thumb Code   434  modbus.o(.text.handle_write_multiple_coils)
+    [Anonymous Symbol]                       0x08005fcc   Section        0  modbus.o(.text.handle_write_multiple_coils)
+    handle_write_multiple_registers          0x08006181   Thumb Code   148  modbus.o(.text.handle_write_multiple_registers)
+    [Anonymous Symbol]                       0x08006180   Section        0  modbus.o(.text.handle_write_multiple_registers)
+    handle_write_single_coil                 0x08006215   Thumb Code    54  modbus.o(.text.handle_write_single_coil)
+    [Anonymous Symbol]                       0x08006214   Section        0  modbus.o(.text.handle_write_single_coil)
+    handle_write_single_register             0x0800624d   Thumb Code    28  modbus.o(.text.handle_write_single_register)
+    [Anonymous Symbol]                       0x0800624c   Section        0  modbus.o(.text.handle_write_single_register)
+    [Anonymous Symbol]                       0x08006268   Section        0  main.o(.text.main)
+    [Anonymous Symbol]                       0x0800628c   Section        0  nanomodbus.o(.text.nmbs_callbacks_create)
+    [Anonymous Symbol]                       0x080062a4   Section        0  nanomodbus.o(.text.nmbs_crc_calc)
+    [Anonymous Symbol]                       0x080063e8   Section        0  nanomodbus.o(.text.nmbs_platform_conf_create)
+    [Anonymous Symbol]                       0x08006414   Section        0  nanomodbus.o(.text.nmbs_server_create)
+    [Anonymous Symbol]                       0x080064cc   Section        0  nanomodbus.o(.text.nmbs_server_poll)
+    [Anonymous Symbol]                       0x08007218   Section        0  nanomodbus.o(.text.nmbs_set_byte_timeout)
+    [Anonymous Symbol]                       0x08007220   Section        0  nanomodbus.o(.text.nmbs_set_read_timeout)
+    put_res_header                           0x08007229   Thumb Code    70  nanomodbus.o(.text.put_res_header)
+    [Anonymous Symbol]                       0x08007228   Section        0  nanomodbus.o(.text.put_res_header)
+    [Anonymous Symbol]                       0x08007270   Section        0  modbus.o(.text.read_serial)
+    recv                                     0x08007309   Thumb Code   102  nanomodbus.o(.text.recv)
+    [Anonymous Symbol]                       0x08007308   Section        0  nanomodbus.o(.text.recv)
+    recv_msg_footer                          0x08007371   Thumb Code   174  nanomodbus.o(.text.recv_msg_footer)
+    [Anonymous Symbol]                       0x08007370   Section        0  nanomodbus.o(.text.recv_msg_footer)
+    recv_msg_header                          0x08007421   Thumb Code   584  nanomodbus.o(.text.recv_msg_header)
+    [Anonymous Symbol]                       0x08007420   Section        0  nanomodbus.o(.text.recv_msg_header)
+    [Anonymous Symbol]                       0x08007668   Section        0  nanomodbus.o(.text.recv_read_device_identification_res)
+    recv_read_discrete_res                   0x080078a1   Thumb Code   528  nanomodbus.o(.text.recv_read_discrete_res)
+    [Anonymous Symbol]                       0x080078a0   Section        0  nanomodbus.o(.text.recv_read_discrete_res)
+    [Anonymous Symbol]                       0x08007ab0   Section        0  nanomodbus.o(.text.recv_read_file_record_res)
+    recv_read_registers_res                  0x08007c95   Thumb Code   624  nanomodbus.o(.text.recv_read_registers_res)
+    [Anonymous Symbol]                       0x08007c94   Section        0  nanomodbus.o(.text.recv_read_registers_res)
+    recv_res_header                          0x08007f05   Thumb Code   244  nanomodbus.o(.text.recv_res_header)
+    [Anonymous Symbol]                       0x08007f04   Section        0  nanomodbus.o(.text.recv_res_header)
+    [Anonymous Symbol]                       0x08007ff8   Section        0  nanomodbus.o(.text.recv_write_file_record_res)
+    [Anonymous Symbol]                       0x08008218   Section        0  nanomodbus.o(.text.recv_write_multiple_coils_res)
+    [Anonymous Symbol]                       0x0800836c   Section        0  nanomodbus.o(.text.recv_write_multiple_registers_res)
+    [Anonymous Symbol]                       0x080084c0   Section        0  nanomodbus.o(.text.recv_write_single_coil_res)
+    [Anonymous Symbol]                       0x08008614   Section        0  nanomodbus.o(.text.recv_write_single_register_res)
+    send_exception_msg                       0x08008769   Thumb Code   200  nanomodbus.o(.text.send_exception_msg)
+    [Anonymous Symbol]                       0x08008768   Section        0  nanomodbus.o(.text.send_exception_msg)
+    send_msg                                 0x08008831   Thumb Code   118  nanomodbus.o(.text.send_msg)
+    [Anonymous Symbol]                       0x08008830   Section        0  nanomodbus.o(.text.send_msg)
+    [Anonymous Symbol]                       0x080088a8   Section        0  modbus.o(.text.write_serial)
+    i.__0printf$6                            0x080088d4   Section        0  printf6.o(i.__0printf$6)
+    i.__scatterload_copy                     0x080088f4   Section       14  handlers.o(i.__scatterload_copy)
+    i.__scatterload_null                     0x08008902   Section        2  handlers.o(i.__scatterload_null)
+    i.__scatterload_zeroinit                 0x08008904   Section       14  handlers.o(i.__scatterload_zeroinit)
+    _printf_core                             0x08008915   Thumb Code   748  printf6.o(i._printf_core)
+    i._printf_core                           0x08008914   Section        0  printf6.o(i._printf_core)
+    _printf_post_padding                     0x08008c05   Thumb Code    36  printf6.o(i._printf_post_padding)
+    i._printf_post_padding                   0x08008c04   Section        0  printf6.o(i._printf_post_padding)
+    _printf_pre_padding                      0x08008c29   Thumb Code    46  printf6.o(i._printf_pre_padding)
+    i._printf_pre_padding                    0x08008c28   Section        0  printf6.o(i._printf_pre_padding)
+    i.puts                                   0x08008c58   Section        0  puts.o(i.puts)
+    .Lswitch.table.HAL_GPIO_DeInit           0x08008c7c   Data          28  stm32u3xx_hal_gpio.o(.rodata..Lswitch.table.HAL_GPIO_DeInit)
+    UARTEx_SetNbDataToProcess.numerator      0x08008cc8   Data           8  stm32u3xx_hal_uart_ex.o(.rodata.cst8)
+    [Anonymous Symbol]                       0x08008cc8   Section        0  stm32u3xx_hal_uart_ex.o(.rodata.cst8)
+    UARTEx_SetNbDataToProcess.denominator    0x08008cd0   Data           8  stm32u3xx_hal_uart_ex.o(.rodata.cst8)
+    .L.str.1                                 0x08008cd8   Data          25  modbus.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x08008cd8   Section        0  modbus.o(.rodata.str1.1)
     .data                                    0x20000000   Section        4  stdout.o(.data)
     .L_MergedGlobals                         0x20000004   Data           8  stm32u3xx_hal.o(.data..L_MergedGlobals)
     [Anonymous Symbol]                       0x20000004   Section        0  stm32u3xx_hal.o(.data..L_MergedGlobals)
     .L_MergedGlobals                         0x20000010   Data          88  modbus.o(.bss..L_MergedGlobals)
     [Anonymous Symbol]                       0x20000010   Section        0  modbus.o(.bss..L_MergedGlobals)
-    Stack_Mem                                0x200009f8   Data        1024  startup_stm32u385xx.o(STACK)
-    STACK                                    0x200009f8   Section     1024  startup_stm32u385xx.o(STACK)
+    platform_conf                            0x20000014   Data          28  modbus.o(.bss..L_MergedGlobals)
+    callbacks                                0x20000030   Data          56  modbus.o(.bss..L_MergedGlobals)
+    modbus_usart_rx_cb                       0x20000474   Data         516  modbus.o(.bss.modbus_usart_rx_cb)
+    [Anonymous Symbol]                       0x20000474   Section        0  modbus.o(.bss.modbus_usart_rx_cb)
+    nmbs                                     0x20000678   Data         368  modbus.o(.bss.nmbs)
+    [Anonymous Symbol]                       0x20000678   Section        0  modbus.o(.bss.nmbs)
+    Stack_Mem                                0x20001988   Data        1024  startup_stm32u385xx.o(STACK)
+    STACK                                    0x20001988   Section     1024  startup_stm32u385xx.o(STACK)
 
     Global Symbols
 
@@ -2983,83 +2958,73 @@ Image Symbol Table
     MX_USART1_UART_Init                      0x08002b49   Thumb Code   132  usart.o(.text.MX_USART1_UART_Init)
     MX_USB_PCD_Init                          0x08002bcd   Thumb Code    58  usb.o(.text.MX_USB_PCD_Init)
     MemManage_Handler                        0x08002c09   Thumb Code     2  stm32u3xx_it.o(.text.MemManage_Handler)
-    NMBS_init                                0x08002c0d   Thumb Code   204  modbus.o(.text.NMBS_init)
-    NMBS_tasks                               0x08002cd9   Thumb Code    22  modbus.o(.text.NMBS_tasks)
-    NMI_Handler                              0x08002cf1   Thumb Code     2  stm32u3xx_it.o(.text.NMI_Handler)
-    PendSV_Handler                           0x08002cf5   Thumb Code     2  stm32u3xx_it.o(.text.PendSV_Handler)
-    SVC_Handler                              0x08002cf9   Thumb Code     2  stm32u3xx_it.o(.text.SVC_Handler)
-    SysTick_Handler                          0x08002cfd   Thumb Code     4  stm32u3xx_it.o(.text.SysTick_Handler)
-    SystemClock_Config                       0x08002d01   Thumb Code   162  main.o(.text.SystemClock_Config)
-    SystemCoreClockUpdate                    0x08002da5   Thumb Code   124  system_stm32u3xx.o(.text.SystemCoreClockUpdate)
-    SystemInit                               0x08002e21   Thumb Code    18  system_stm32u3xx.o(.text.SystemInit)
-    UART_AdvFeatureConfig                    0x08002e35   Thumb Code   230  stm32u3xx_hal_uart.o(.text.UART_AdvFeatureConfig)
-    UART_CheckIdleState                      0x08002f1d   Thumb Code   362  stm32u3xx_hal_uart.o(.text.UART_CheckIdleState)
-    UART_SetConfig                           0x08003a41   Thumb Code   438  stm32u3xx_hal_uart.o(.text.UART_SetConfig)
-    UART_Start_Receive_IT                    0x08003bf9   Thumb Code   610  stm32u3xx_hal_uart.o(.text.UART_Start_Receive_IT)
-    UART_WaitOnFlagUntilTimeout              0x08003e5d   Thumb Code   818  stm32u3xx_hal_uart.o(.text.UART_WaitOnFlagUntilTimeout)
-    USART1_IRQHandler                        0x08004191   Thumb Code    12  stm32u3xx_it.o(.text.USART1_IRQHandler)
-    USB_DevInit                              0x0800419d   Thumb Code    30  stm32u3xx_ll_usb.o(.text.USB_DevInit)
-    USB_DisableGlobalInt                     0x080041bd   Thumb Code    18  stm32u3xx_ll_usb.o(.text.USB_DisableGlobalInt)
-    UsageFault_Handler                       0x080041d1   Thumb Code     2  stm32u3xx_it.o(.text.UsageFault_Handler)
-    cb_consume                               0x080041d5   Thumb Code    38  uart_ring.o(.text.cb_consume)
-    cb_is_empty                              0x080041fd   Thumb Code    14  uart_ring.o(.text.cb_is_empty)
-    cb_produce                               0x0800420d   Thumb Code    58  uart_ring.o(.text.cb_produce)
-    fputc                                    0x08004259   Thumb Code    32  usart.o(.text.fputc)
-    handle_read_coils                        0x08004279   Thumb Code   386  modbus.o(.text.handle_read_coils)
-    handle_read_discrete_inputs              0x08004669   Thumb Code   386  modbus.o(.text.handle_read_discrete_inputs)
-    handle_read_holding_registers            0x08004f2d   Thumb Code   148  modbus.o(.text.handle_read_holding_registers)
-    handle_read_input_registers              0x08004fc1   Thumb Code   148  modbus.o(.text.handle_read_input_registers)
-    handle_write_multiple_coils              0x08005b35   Thumb Code   426  modbus.o(.text.handle_write_multiple_coils)
-    handle_write_multiple_registers          0x08005ce1   Thumb Code   148  modbus.o(.text.handle_write_multiple_registers)
-    handle_write_single_coil                 0x08005d75   Thumb Code    50  modbus.o(.text.handle_write_single_coil)
-    handle_write_single_register             0x08005da9   Thumb Code    24  modbus.o(.text.handle_write_single_register)
-    main                                     0x08005dc1   Thumb Code    34  main.o(.text.main)
-    nmbs_callbacks_create                    0x08005de5   Thumb Code    22  nanomodbus.o(.text.nmbs_callbacks_create)
-    nmbs_crc_calc                            0x08005dfd   Thumb Code   324  nanomodbus.o(.text.nmbs_crc_calc)
-    nmbs_platform_conf_create                0x08005f41   Thumb Code    42  nanomodbus.o(.text.nmbs_platform_conf_create)
-    nmbs_server_create                       0x08005f6d   Thumb Code   184  nanomodbus.o(.text.nmbs_server_create)
-    nmbs_server_poll                         0x08006025   Thumb Code  3440  nanomodbus.o(.text.nmbs_server_poll)
-    nmbs_set_byte_timeout                    0x08006de1   Thumb Code     6  nanomodbus.o(.text.nmbs_set_byte_timeout)
-    nmbs_set_read_timeout                    0x08006de9   Thumb Code     6  nanomodbus.o(.text.nmbs_set_read_timeout)
-    read_serial                              0x08006e85   Thumb Code   152  modbus.o(.text.read_serial)
-    recv_read_device_identification_res      0x08007285   Thumb Code   568  nanomodbus.o(.text.recv_read_device_identification_res)
-    recv_read_file_record_res                0x0800769d   Thumb Code   482  nanomodbus.o(.text.recv_read_file_record_res)
-    recv_write_file_record_res               0x08007bd9   Thumb Code   566  nanomodbus.o(.text.recv_write_file_record_res)
-    recv_write_multiple_coils_res            0x08007e11   Thumb Code   366  nanomodbus.o(.text.recv_write_multiple_coils_res)
-    recv_write_multiple_registers_res        0x08007f81   Thumb Code   366  nanomodbus.o(.text.recv_write_multiple_registers_res)
-    recv_write_single_coil_res               0x080080f1   Thumb Code   366  nanomodbus.o(.text.recv_write_single_coil_res)
-    recv_write_single_register_res           0x08008261   Thumb Code   366  nanomodbus.o(.text.recv_write_single_register_res)
-    write_serial                             0x08008561   Thumb Code    42  modbus.o(.text.write_serial)
-    __0printf$1                              0x0800858d   Thumb Code    22  printf1.o(i.__0printf$1)
-    __1printf$1                              0x0800858d   Thumb Code     0  printf1.o(i.__0printf$1)
-    __2printf                                0x0800858d   Thumb Code     0  printf1.o(i.__0printf$1)
-    __scatterload_copy                       0x080085ad   Thumb Code    14  handlers.o(i.__scatterload_copy)
-    __scatterload_null                       0x080085bb   Thumb Code     2  handlers.o(i.__scatterload_null)
-    __scatterload_zeroinit                   0x080085bd   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
-    putchar                                  0x08008721   Thumb Code     6  putchar.o(i.putchar)
-    AHBPrescTable                            0x08008748   Data          16  system_stm32u3xx.o(.rodata.AHBPrescTable)
-    APBPrescTable                            0x08008758   Data           8  system_stm32u3xx.o(.rodata.APBPrescTable)
-    UARTPrescTable                           0x08008760   Data          24  stm32u3xx_hal_uart.o(.rodata.UARTPrescTable)
-    Region$$Table$$Base                      0x0800896c   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x0800898c   Number         0  anon$$obj.o(Region$$Table)
+    Modbus_Init                              0x08002c0d   Thumb Code   216  modbus.o(.text.Modbus_Init)
+    Modbus_Process                           0x08002ce5   Thumb Code    32  modbus.o(.text.Modbus_Process)
+    Modbus_test                              0x08002d05   Thumb Code   272  modbus.o(.text.Modbus_test)
+    NMI_Handler                              0x08002e35   Thumb Code     2  stm32u3xx_it.o(.text.NMI_Handler)
+    PendSV_Handler                           0x08002e39   Thumb Code     2  stm32u3xx_it.o(.text.PendSV_Handler)
+    SVC_Handler                              0x08002e3d   Thumb Code     2  stm32u3xx_it.o(.text.SVC_Handler)
+    SysTick_Handler                          0x08002e41   Thumb Code     4  stm32u3xx_it.o(.text.SysTick_Handler)
+    SystemClock_Config                       0x08002e45   Thumb Code   162  main.o(.text.SystemClock_Config)
+    SystemCoreClockUpdate                    0x08002ee9   Thumb Code   124  system_stm32u3xx.o(.text.SystemCoreClockUpdate)
+    SystemInit                               0x08002f65   Thumb Code    18  system_stm32u3xx.o(.text.SystemInit)
+    UART_AdvFeatureConfig                    0x08002f79   Thumb Code   230  stm32u3xx_hal_uart.o(.text.UART_AdvFeatureConfig)
+    UART_CheckIdleState                      0x08003061   Thumb Code   362  stm32u3xx_hal_uart.o(.text.UART_CheckIdleState)
+    UART_SetConfig                           0x08003b85   Thumb Code   438  stm32u3xx_hal_uart.o(.text.UART_SetConfig)
+    UART_Start_Receive_IT                    0x08003d3d   Thumb Code   610  stm32u3xx_hal_uart.o(.text.UART_Start_Receive_IT)
+    UART_WaitOnFlagUntilTimeout              0x08003fa1   Thumb Code   818  stm32u3xx_hal_uart.o(.text.UART_WaitOnFlagUntilTimeout)
+    USART1_IRQHandler                        0x080042d5   Thumb Code    12  stm32u3xx_it.o(.text.USART1_IRQHandler)
+    USB_DevInit                              0x080042e1   Thumb Code    30  stm32u3xx_ll_usb.o(.text.USB_DevInit)
+    USB_DisableGlobalInt                     0x08004301   Thumb Code    18  stm32u3xx_ll_usb.o(.text.USB_DisableGlobalInt)
+    UsageFault_Handler                       0x08004315   Thumb Code     2  stm32u3xx_it.o(.text.UsageFault_Handler)
+    cb_consume                               0x08004319   Thumb Code    38  uart_ring.o(.text.cb_consume)
+    cb_init                                  0x08004341   Thumb Code   282  uart_ring.o(.text.cb_init)
+    cb_is_empty                              0x0800445d   Thumb Code    14  uart_ring.o(.text.cb_is_empty)
+    cb_produce                               0x0800446d   Thumb Code    58  uart_ring.o(.text.cb_produce)
+    fputc                                    0x080044b9   Thumb Code    32  usart.o(.text.fputc)
+    main                                     0x08006269   Thumb Code    34  main.o(.text.main)
+    nmbs_callbacks_create                    0x0800628d   Thumb Code    22  nanomodbus.o(.text.nmbs_callbacks_create)
+    nmbs_crc_calc                            0x080062a5   Thumb Code   324  nanomodbus.o(.text.nmbs_crc_calc)
+    nmbs_platform_conf_create                0x080063e9   Thumb Code    42  nanomodbus.o(.text.nmbs_platform_conf_create)
+    nmbs_server_create                       0x08006415   Thumb Code   184  nanomodbus.o(.text.nmbs_server_create)
+    nmbs_server_poll                         0x080064cd   Thumb Code  3404  nanomodbus.o(.text.nmbs_server_poll)
+    nmbs_set_byte_timeout                    0x08007219   Thumb Code     6  nanomodbus.o(.text.nmbs_set_byte_timeout)
+    nmbs_set_read_timeout                    0x08007221   Thumb Code     6  nanomodbus.o(.text.nmbs_set_read_timeout)
+    read_serial                              0x08007271   Thumb Code   152  modbus.o(.text.read_serial)
+    recv_read_device_identification_res      0x08007669   Thumb Code   568  nanomodbus.o(.text.recv_read_device_identification_res)
+    recv_read_file_record_res                0x08007ab1   Thumb Code   482  nanomodbus.o(.text.recv_read_file_record_res)
+    recv_write_file_record_res               0x08007ff9   Thumb Code   542  nanomodbus.o(.text.recv_write_file_record_res)
+    recv_write_multiple_coils_res            0x08008219   Thumb Code   338  nanomodbus.o(.text.recv_write_multiple_coils_res)
+    recv_write_multiple_registers_res        0x0800836d   Thumb Code   338  nanomodbus.o(.text.recv_write_multiple_registers_res)
+    recv_write_single_coil_res               0x080084c1   Thumb Code   338  nanomodbus.o(.text.recv_write_single_coil_res)
+    recv_write_single_register_res           0x08008615   Thumb Code   338  nanomodbus.o(.text.recv_write_single_register_res)
+    write_serial                             0x080088a9   Thumb Code    42  modbus.o(.text.write_serial)
+    __0printf$6                              0x080088d5   Thumb Code    22  printf6.o(i.__0printf$6)
+    __1printf$6                              0x080088d5   Thumb Code     0  printf6.o(i.__0printf$6)
+    __2printf                                0x080088d5   Thumb Code     0  printf6.o(i.__0printf$6)
+    __scatterload_copy                       0x080088f5   Thumb Code    14  handlers.o(i.__scatterload_copy)
+    __scatterload_null                       0x08008903   Thumb Code     2  handlers.o(i.__scatterload_null)
+    __scatterload_zeroinit                   0x08008905   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
+    puts                                     0x08008c59   Thumb Code    30  puts.o(i.puts)
+    AHBPrescTable                            0x08008c98   Data          16  system_stm32u3xx.o(.rodata.AHBPrescTable)
+    APBPrescTable                            0x08008ca8   Data           8  system_stm32u3xx.o(.rodata.APBPrescTable)
+    UARTPrescTable                           0x08008cb0   Data          24  stm32u3xx_hal_uart.o(.rodata.UARTPrescTable)
+    Region$$Table$$Base                      0x08008cf4   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x08008d14   Number         0  anon$$obj.o(Region$$Table)
     __stdout                                 0x20000000   Data           4  stdout.o(.data)
     uwTickFreq                               0x20000004   Data           1  stm32u3xx_hal.o(.data..L_MergedGlobals)
     uwTickPrio                               0x20000008   Data           4  stm32u3xx_hal.o(.data..L_MergedGlobals)
     SystemCoreClock                          0x2000000c   Data           4  system_stm32u3xx.o(.data.SystemCoreClock)
     rx_byte                                  0x20000010   Data           1  modbus.o(.bss..L_MergedGlobals)
-    platform_conf                            0x20000014   Data          28  modbus.o(.bss..L_MergedGlobals)
-    callbacks                                0x20000030   Data          56  modbus.o(.bss..L_MergedGlobals)
     hlpuart1                                 0x20000068   Data         148  usart.o(.bss.hlpuart1)
     hpcd_USB_DRD_FS                          0x200000fc   Data         740  usb.o(.bss.hpcd_USB_DRD_FS)
     huart1                                   0x200003e0   Data         148  usart.o(.bss.huart1)
-    modbus_usart_rx_cb                       0x20000474   Data         516  modbus.o(.bss.modbus_usart_rx_cb)
-    nmbs                                     0x20000678   Data         368  modbus.o(.bss.nmbs)
     server_coils                             0x200007e8   Data         250  modbus.o(.bss.server_coils)
     server_discrete_inputs                   0x200008e2   Data         250  modbus.o(.bss.server_discrete_inputs)
-    server_input_registers                   0x200009dc   Data          10  modbus.o(.bss.server_input_registers)
-    server_registers                         0x200009e6   Data          10  modbus.o(.bss.server_registers)
-    uwTick                                   0x200009f0   Data           4  stm32u3xx_hal.o(.bss.uwTick)
-    __initial_sp                             0x20000df8   Data           0  startup_stm32u385xx.o(STACK)
+    server_input_registers                   0x200009dc   Data        2002  modbus.o(.bss.server_input_registers)
+    server_registers                         0x200011ae   Data        2002  modbus.o(.bss.server_registers)
+    uwTick                                   0x20001980   Data           4  stm32u3xx_hal.o(.bss.uwTick)
+    __initial_sp                             0x20001d88   Data           0  startup_stm32u385xx.o(STACK)
 
 
 
@@ -3069,32 +3034,32 @@ Memory Map of the image
 
   Image Entry point : 0x08000235
 
-  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x000089a0, Max: 0x00100000, ABSOLUTE)
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00008d28, Max: 0x00100000, ABSOLUTE)
 
-    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x0000898c, Max: 0x00100000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00008d14, Max: 0x00100000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x08000000   0x08000000   0x00000234   Data   RO            3    RESET               startup_stm32u385xx.o
-    0x08000234   0x08000234   0x00000000   Code   RO         1369  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
-    0x08000234   0x08000234   0x00000004   Code   RO         1647    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
-    0x08000238   0x08000238   0x00000004   Code   RO         1650    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
-    0x0800023c   0x0800023c   0x00000000   Code   RO         1652    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
-    0x0800023c   0x0800023c   0x00000000   Code   RO         1654    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
-    0x0800023c   0x0800023c   0x00000008   Code   RO         1655    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
-    0x08000244   0x08000244   0x00000000   Code   RO         1657    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
-    0x08000244   0x08000244   0x00000000   Code   RO         1659    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
-    0x08000244   0x08000244   0x00000004   Code   RO         1648    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
+    0x08000234   0x08000234   0x00000000   Code   RO         1402  * .ARM.Collect$$$$00000000  mc_w.l(entry.o)
+    0x08000234   0x08000234   0x00000004   Code   RO         1682    .ARM.Collect$$$$00000001  mc_w.l(entry2.o)
+    0x08000238   0x08000238   0x00000004   Code   RO         1685    .ARM.Collect$$$$00000004  mc_w.l(entry5.o)
+    0x0800023c   0x0800023c   0x00000000   Code   RO         1687    .ARM.Collect$$$$00000008  mc_w.l(entry7b.o)
+    0x0800023c   0x0800023c   0x00000000   Code   RO         1689    .ARM.Collect$$$$0000000A  mc_w.l(entry8b.o)
+    0x0800023c   0x0800023c   0x00000008   Code   RO         1690    .ARM.Collect$$$$0000000B  mc_w.l(entry9a.o)
+    0x08000244   0x08000244   0x00000000   Code   RO         1692    .ARM.Collect$$$$0000000D  mc_w.l(entry10a.o)
+    0x08000244   0x08000244   0x00000000   Code   RO         1694    .ARM.Collect$$$$0000000F  mc_w.l(entry11a.o)
+    0x08000244   0x08000244   0x00000004   Code   RO         1683    .ARM.Collect$$$$00002712  mc_w.l(entry2.o)
     0x08000248   0x08000248   0x00000030   Code   RO            4    .text               startup_stm32u385xx.o
-    0x08000278   0x08000278   0x00000062   Code   RO         1374    .text               mc_w.l(uldiv.o)
-    0x080002da   0x080002da   0x00000024   Code   RO         1376    .text               mc_w.l(memcpya.o)
-    0x080002fe   0x080002fe   0x00000024   Code   RO         1378    .text               mc_w.l(memseta.o)
-    0x08000322   0x08000322   0x0000000e   Code   RO         1380    .text               mc_w.l(strlen.o)
-    0x08000330   0x08000330   0x0000001a   Code   RO         1382    .text               mc_w.l(memcmp.o)
-    0x0800034a   0x0800034a   0x0000002c   Code   RO         1671    .text               mc_w.l(uidiv.o)
-    0x08000376   0x08000376   0x0000001e   Code   RO         1673    .text               mc_w.l(llshl.o)
-    0x08000394   0x08000394   0x00000020   Code   RO         1675    .text               mc_w.l(llushr.o)
-    0x080003b4   0x080003b4   0x00000030   Code   RO         1688    .text               mc_w.l(init.o)
+    0x08000278   0x08000278   0x00000062   Code   RO         1409    .text               mc_w.l(uldiv.o)
+    0x080002da   0x080002da   0x00000024   Code   RO         1411    .text               mc_w.l(memcpya.o)
+    0x080002fe   0x080002fe   0x00000024   Code   RO         1413    .text               mc_w.l(memseta.o)
+    0x08000322   0x08000322   0x0000000e   Code   RO         1415    .text               mc_w.l(strlen.o)
+    0x08000330   0x08000330   0x0000001a   Code   RO         1417    .text               mc_w.l(memcmp.o)
+    0x0800034a   0x0800034a   0x0000002c   Code   RO         1706    .text               mc_w.l(uidiv.o)
+    0x08000376   0x08000376   0x0000001e   Code   RO         1708    .text               mc_w.l(llshl.o)
+    0x08000394   0x08000394   0x00000020   Code   RO         1710    .text               mc_w.l(llushr.o)
+    0x080003b4   0x080003b4   0x00000030   Code   RO         1723    .text               mc_w.l(init.o)
     0x080003e4   0x080003e4   0x00000002   Code   RO           77    .text.BusFault_Handler  stm32u3xx_it.o
     0x080003e6   0x080003e6   0x00000002   PAD
     0x080003e8   0x080003e8   0x00000002   Code   RO           83    .text.DebugMon_Handler  stm32u3xx_it.o
@@ -3161,7 +3126,7 @@ Memory Map of the image
     0x08002846   0x08002846   0x00000002   PAD
     0x08002848   0x08002848   0x000000aa   Code   RO          198    .text.HAL_UART_Receive_IT  stm32u3xx_hal_uart.o
     0x080028f2   0x080028f2   0x00000002   PAD
-    0x080028f4   0x080028f4   0x0000003c   Code   RO         1210    .text.HAL_UART_RxCpltCallback  modbus.o
+    0x080028f4   0x080028f4   0x0000003c   Code   RO         1236    .text.HAL_UART_RxCpltCallback  modbus.o
     0x08002930   0x08002930   0x0000016c   Code   RO          182    .text.HAL_UART_Transmit  stm32u3xx_hal_uart.o
     0x08002a9c   0x08002a9c   0x00000002   Code   RO          254    .text.HAL_UART_TxCpltCallback  stm32u3xx_hal_uart.o
     0x08002a9e   0x08002a9e   0x00000002   PAD
@@ -3174,155 +3139,161 @@ Memory Map of the image
     0x08002c06   0x08002c06   0x00000002   PAD
     0x08002c08   0x08002c08   0x00000002   Code   RO           75    .text.MemManage_Handler  stm32u3xx_it.o
     0x08002c0a   0x08002c0a   0x00000002   PAD
-    0x08002c0c   0x08002c0c   0x000000cc   Code   RO         1202    .text.NMBS_init     modbus.o
-    0x08002cd8   0x08002cd8   0x00000016   Code   RO         1208    .text.NMBS_tasks    modbus.o
-    0x08002cee   0x08002cee   0x00000002   PAD
-    0x08002cf0   0x08002cf0   0x00000002   Code   RO           71    .text.NMI_Handler   stm32u3xx_it.o
-    0x08002cf2   0x08002cf2   0x00000002   PAD
-    0x08002cf4   0x08002cf4   0x00000002   Code   RO           85    .text.PendSV_Handler  stm32u3xx_it.o
-    0x08002cf6   0x08002cf6   0x00000002   PAD
-    0x08002cf8   0x08002cf8   0x00000002   Code   RO           81    .text.SVC_Handler   stm32u3xx_it.o
-    0x08002cfa   0x08002cfa   0x00000002   PAD
-    0x08002cfc   0x08002cfc   0x00000004   Code   RO           87    .text.SysTick_Handler  stm32u3xx_it.o
-    0x08002d00   0x08002d00   0x000000a2   Code   RO           13    .text.SystemClock_Config  main.o
-    0x08002da2   0x08002da2   0x00000002   PAD
-    0x08002da4   0x08002da4   0x0000007c   Code   RO         1171    .text.SystemCoreClockUpdate  system_stm32u3xx.o
-    0x08002e20   0x08002e20   0x00000012   Code   RO         1169    .text.SystemInit    system_stm32u3xx.o
-    0x08002e32   0x08002e32   0x00000002   PAD
-    0x08002e34   0x08002e34   0x000000e6   Code   RO          166    .text.UART_AdvFeatureConfig  stm32u3xx_hal_uart.o
-    0x08002f1a   0x08002f1a   0x00000002   PAD
-    0x08002f1c   0x08002f1c   0x0000016a   Code   RO          170    .text.UART_CheckIdleState  stm32u3xx_hal_uart.o
-    0x08003086   0x08003086   0x00000002   PAD
-    0x08003088   0x08003088   0x00000006   Code   RO          248    .text.UART_DMAAbortOnError  stm32u3xx_hal_uart.o
-    0x0800308e   0x0800308e   0x00000002   PAD
-    0x08003090   0x08003090   0x000001b2   Code   RO          288    .text.UART_RxISR_16BIT  stm32u3xx_hal_uart.o
-    0x08003242   0x08003242   0x00000002   PAD
-    0x08003244   0x08003244   0x0000031e   Code   RO          284    .text.UART_RxISR_16BIT_FIFOEN  stm32u3xx_hal_uart.o
-    0x08003562   0x08003562   0x00000002   PAD
-    0x08003564   0x08003564   0x000001b6   Code   RO          290    .text.UART_RxISR_8BIT  stm32u3xx_hal_uart.o
-    0x0800371a   0x0800371a   0x00000002   PAD
-    0x0800371c   0x0800371c   0x00000322   Code   RO          286    .text.UART_RxISR_8BIT_FIFOEN  stm32u3xx_hal_uart.o
-    0x08003a3e   0x08003a3e   0x00000002   PAD
-    0x08003a40   0x08003a40   0x000001b6   Code   RO          168    .text.UART_SetConfig  stm32u3xx_hal_uart.o
-    0x08003bf6   0x08003bf6   0x00000002   PAD
-    0x08003bf8   0x08003bf8   0x00000262   Code   RO          200    .text.UART_Start_Receive_IT  stm32u3xx_hal_uart.o
-    0x08003e5a   0x08003e5a   0x00000002   PAD
-    0x08003e5c   0x08003e5c   0x00000332   Code   RO          184    .text.UART_WaitOnFlagUntilTimeout  stm32u3xx_hal_uart.o
-    0x0800418e   0x0800418e   0x00000002   PAD
-    0x08004190   0x08004190   0x0000000c   Code   RO           89    .text.USART1_IRQHandler  stm32u3xx_it.o
-    0x0800419c   0x0800419c   0x0000001e   Code   RO         1115    .text.USB_DevInit   stm32u3xx_ll_usb.o
-    0x080041ba   0x080041ba   0x00000002   PAD
-    0x080041bc   0x080041bc   0x00000012   Code   RO         1111    .text.USB_DisableGlobalInt  stm32u3xx_ll_usb.o
-    0x080041ce   0x080041ce   0x00000002   PAD
-    0x080041d0   0x080041d0   0x00000002   Code   RO           79    .text.UsageFault_Handler  stm32u3xx_it.o
-    0x080041d2   0x080041d2   0x00000002   PAD
-    0x080041d4   0x080041d4   0x00000026   Code   RO         1356    .text.cb_consume    uart_ring.o
-    0x080041fa   0x080041fa   0x00000002   PAD
-    0x080041fc   0x080041fc   0x0000000e   Code   RO         1348    .text.cb_is_empty   uart_ring.o
-    0x0800420a   0x0800420a   0x00000002   PAD
-    0x0800420c   0x0800420c   0x0000003a   Code   RO         1358    .text.cb_produce    uart_ring.o
-    0x08004246   0x08004246   0x00000002   PAD
-    0x08004248   0x08004248   0x00000010   Code   RO         1237    .text.flush         nanomodbus.o
-    0x08004258   0x08004258   0x00000020   Code   RO           42    .text.fputc         usart.o
-    0x08004278   0x08004278   0x00000182   Code   RO         1186    .text.handle_read_coils  modbus.o
-    0x080043fa   0x080043fa   0x00000002   PAD
-    0x080043fc   0x080043fc   0x0000026a   Code   RO         1329    .text.handle_read_discrete  nanomodbus.o
-    0x08004666   0x08004666   0x00000002   PAD
-    0x08004668   0x08004668   0x00000182   Code   RO         1192    .text.handle_read_discrete_inputs  modbus.o
-    0x080047ea   0x080047ea   0x00000002   PAD
-    0x080047ec   0x080047ec   0x00000740   Code   RO         1321    .text.handle_read_file_record  nanomodbus.o
-    0x08004f2c   0x08004f2c   0x00000094   Code   RO         1194    .text.handle_read_holding_registers  modbus.o
-    0x08004fc0   0x08004fc0   0x00000094   Code   RO         1196    .text.handle_read_input_registers  modbus.o
-    0x08005054   0x08005054   0x00000270   Code   RO         1335    .text.handle_read_registers  nanomodbus.o
-    0x080052c4   0x080052c4   0x0000043c   Code   RO         1325    .text.handle_read_write_registers  nanomodbus.o
-    0x08005700   0x08005700   0x00000434   Code   RO         1323    .text.handle_write_file_record  nanomodbus.o
-    0x08005b34   0x08005b34   0x000001aa   Code   RO         1188    .text.handle_write_multiple_coils  modbus.o
-    0x08005cde   0x08005cde   0x00000002   PAD
-    0x08005ce0   0x08005ce0   0x00000094   Code   RO         1198    .text.handle_write_multiple_registers  modbus.o
-    0x08005d74   0x08005d74   0x00000032   Code   RO         1190    .text.handle_write_single_coil  modbus.o
-    0x08005da6   0x08005da6   0x00000002   PAD
-    0x08005da8   0x08005da8   0x00000018   Code   RO         1200    .text.handle_write_single_register  modbus.o
-    0x08005dc0   0x08005dc0   0x00000022   Code   RO           11    .text.main          main.o
-    0x08005de2   0x08005de2   0x00000002   PAD
-    0x08005de4   0x08005de4   0x00000016   Code   RO         1263    .text.nmbs_callbacks_create  nanomodbus.o
-    0x08005dfa   0x08005dfa   0x00000002   PAD
-    0x08005dfc   0x08005dfc   0x00000144   Code   RO         1235    .text.nmbs_crc_calc  nanomodbus.o
-    0x08005f40   0x08005f40   0x0000002a   Code   RO         1233    .text.nmbs_platform_conf_create  nanomodbus.o
-    0x08005f6a   0x08005f6a   0x00000002   PAD
-    0x08005f6c   0x08005f6c   0x000000b8   Code   RO         1265    .text.nmbs_server_create  nanomodbus.o
-    0x08006024   0x08006024   0x00000dbc   Code   RO         1267    .text.nmbs_server_poll  nanomodbus.o
-    0x08006de0   0x08006de0   0x00000006   Code   RO         1231    .text.nmbs_set_byte_timeout  nanomodbus.o
-    0x08006de6   0x08006de6   0x00000002   PAD
-    0x08006de8   0x08006de8   0x00000006   Code   RO         1229    .text.nmbs_set_read_timeout  nanomodbus.o
-    0x08006dee   0x08006dee   0x00000002   PAD
-    0x08006df0   0x08006df0   0x00000094   Code   RO         1331    .text.put_res_header  nanomodbus.o
-    0x08006e84   0x08006e84   0x00000098   Code   RO         1204    .text.read_serial   modbus.o
-    0x08006f1c   0x08006f1c   0x00000066   Code   RO         1247    .text.recv          nanomodbus.o
-    0x08006f82   0x08006f82   0x00000002   PAD
-    0x08006f84   0x08006f84   0x000000b6   Code   RO         1249    .text.recv_msg_footer  nanomodbus.o
-    0x0800703a   0x0800703a   0x00000002   PAD
-    0x0800703c   0x0800703c   0x00000248   Code   RO         1319    .text.recv_msg_header  nanomodbus.o
-    0x08007284   0x08007284   0x00000238   Code   RO         1261    .text.recv_read_device_identification_res  nanomodbus.o
-    0x080074bc   0x080074bc   0x000001e0   Code   RO         1333    .text.recv_read_discrete_res  nanomodbus.o
-    0x0800769c   0x0800769c   0x000001e2   Code   RO         1257    .text.recv_read_file_record_res  nanomodbus.o
-    0x0800787e   0x0800787e   0x00000002   PAD
-    0x08007880   0x08007880   0x000001f8   Code   RO         1303    .text.recv_read_registers_res  nanomodbus.o
-    0x08007a78   0x08007a78   0x00000160   Code   RO         1245    .text.recv_res_header  nanomodbus.o
-    0x08007bd8   0x08007bd8   0x00000236   Code   RO         1259    .text.recv_write_file_record_res  nanomodbus.o
-    0x08007e0e   0x08007e0e   0x00000002   PAD
-    0x08007e10   0x08007e10   0x0000016e   Code   RO         1253    .text.recv_write_multiple_coils_res  nanomodbus.o
-    0x08007f7e   0x08007f7e   0x00000002   PAD
-    0x08007f80   0x08007f80   0x0000016e   Code   RO         1255    .text.recv_write_multiple_registers_res  nanomodbus.o
-    0x080080ee   0x080080ee   0x00000002   PAD
-    0x080080f0   0x080080f0   0x0000016e   Code   RO         1243    .text.recv_write_single_coil_res  nanomodbus.o
-    0x0800825e   0x0800825e   0x00000002   PAD
-    0x08008260   0x08008260   0x0000016e   Code   RO         1251    .text.recv_write_single_register_res  nanomodbus.o
-    0x080083ce   0x080083ce   0x00000002   PAD
-    0x080083d0   0x080083d0   0x00000110   Code   RO         1327    .text.send_exception_msg  nanomodbus.o
-    0x080084e0   0x080084e0   0x0000007e   Code   RO         1289    .text.send_msg      nanomodbus.o
-    0x0800855e   0x0800855e   0x00000002   PAD
-    0x08008560   0x08008560   0x0000002a   Code   RO         1206    .text.write_serial  modbus.o
-    0x0800858a   0x0800858a   0x00000002   PAD
-    0x0800858c   0x0800858c   0x00000020   Code   RO         1431    i.__0printf$1       mc_w.l(printf1.o)
-    0x080085ac   0x080085ac   0x0000000e   Code   RO         1696    i.__scatterload_copy  mc_w.l(handlers.o)
-    0x080085ba   0x080085ba   0x00000002   Code   RO         1697    i.__scatterload_null  mc_w.l(handlers.o)
-    0x080085bc   0x080085bc   0x0000000e   Code   RO         1698    i.__scatterload_zeroinit  mc_w.l(handlers.o)
-    0x080085ca   0x080085ca   0x00000002   PAD
-    0x080085cc   0x080085cc   0x00000154   Code   RO         1438    i._printf_core      mc_w.l(printf1.o)
-    0x08008720   0x08008720   0x0000000c   Code   RO         1372    i.putchar           mc_w.l(putchar.o)
-    0x0800872c   0x0800872c   0x0000001c   Data   RO          780    .rodata..Lswitch.table.HAL_GPIO_DeInit  stm32u3xx_hal_gpio.o
-    0x08008748   0x08008748   0x00000010   Data   RO         1174    .rodata.AHBPrescTable  system_stm32u3xx.o
-    0x08008758   0x08008758   0x00000008   Data   RO         1175    .rodata.APBPrescTable  system_stm32u3xx.o
-    0x08008760   0x08008760   0x00000018   Data   RO          296    .rodata.UARTPrescTable  stm32u3xx_hal_uart.o
-    0x08008778   0x08008778   0x00000010   Data   RO          341    .rodata.cst8        stm32u3xx_hal_uart_ex.o
-    0x08008788   0x08008788   0x000001e2   Data   RO         1337    .rodata.str1.1      nanomodbus.o
-    0x0800896a   0x0800896a   0x00000002   PAD
-    0x0800896c   0x0800896c   0x00000020   Data   RO         1695    Region$$Table       anon$$obj.o
+    0x08002c0c   0x08002c0c   0x000000d8   Code   RO         1212    .text.Modbus_Init   modbus.o
+    0x08002ce4   0x08002ce4   0x00000020   Code   RO         1234    .text.Modbus_Process  modbus.o
+    0x08002d04   0x08002d04   0x00000130   Code   RO         1208    .text.Modbus_test   modbus.o
+    0x08002e34   0x08002e34   0x00000002   Code   RO           71    .text.NMI_Handler   stm32u3xx_it.o
+    0x08002e36   0x08002e36   0x00000002   PAD
+    0x08002e38   0x08002e38   0x00000002   Code   RO           85    .text.PendSV_Handler  stm32u3xx_it.o
+    0x08002e3a   0x08002e3a   0x00000002   PAD
+    0x08002e3c   0x08002e3c   0x00000002   Code   RO           81    .text.SVC_Handler   stm32u3xx_it.o
+    0x08002e3e   0x08002e3e   0x00000002   PAD
+    0x08002e40   0x08002e40   0x00000004   Code   RO           87    .text.SysTick_Handler  stm32u3xx_it.o
+    0x08002e44   0x08002e44   0x000000a2   Code   RO           13    .text.SystemClock_Config  main.o
+    0x08002ee6   0x08002ee6   0x00000002   PAD
+    0x08002ee8   0x08002ee8   0x0000007c   Code   RO         1171    .text.SystemCoreClockUpdate  system_stm32u3xx.o
+    0x08002f64   0x08002f64   0x00000012   Code   RO         1169    .text.SystemInit    system_stm32u3xx.o
+    0x08002f76   0x08002f76   0x00000002   PAD
+    0x08002f78   0x08002f78   0x000000e6   Code   RO          166    .text.UART_AdvFeatureConfig  stm32u3xx_hal_uart.o
+    0x0800305e   0x0800305e   0x00000002   PAD
+    0x08003060   0x08003060   0x0000016a   Code   RO          170    .text.UART_CheckIdleState  stm32u3xx_hal_uart.o
+    0x080031ca   0x080031ca   0x00000002   PAD
+    0x080031cc   0x080031cc   0x00000006   Code   RO          248    .text.UART_DMAAbortOnError  stm32u3xx_hal_uart.o
+    0x080031d2   0x080031d2   0x00000002   PAD
+    0x080031d4   0x080031d4   0x000001b2   Code   RO          288    .text.UART_RxISR_16BIT  stm32u3xx_hal_uart.o
+    0x08003386   0x08003386   0x00000002   PAD
+    0x08003388   0x08003388   0x0000031e   Code   RO          284    .text.UART_RxISR_16BIT_FIFOEN  stm32u3xx_hal_uart.o
+    0x080036a6   0x080036a6   0x00000002   PAD
+    0x080036a8   0x080036a8   0x000001b6   Code   RO          290    .text.UART_RxISR_8BIT  stm32u3xx_hal_uart.o
+    0x0800385e   0x0800385e   0x00000002   PAD
+    0x08003860   0x08003860   0x00000322   Code   RO          286    .text.UART_RxISR_8BIT_FIFOEN  stm32u3xx_hal_uart.o
+    0x08003b82   0x08003b82   0x00000002   PAD
+    0x08003b84   0x08003b84   0x000001b6   Code   RO          168    .text.UART_SetConfig  stm32u3xx_hal_uart.o
+    0x08003d3a   0x08003d3a   0x00000002   PAD
+    0x08003d3c   0x08003d3c   0x00000262   Code   RO          200    .text.UART_Start_Receive_IT  stm32u3xx_hal_uart.o
+    0x08003f9e   0x08003f9e   0x00000002   PAD
+    0x08003fa0   0x08003fa0   0x00000332   Code   RO          184    .text.UART_WaitOnFlagUntilTimeout  stm32u3xx_hal_uart.o
+    0x080042d2   0x080042d2   0x00000002   PAD
+    0x080042d4   0x080042d4   0x0000000c   Code   RO           89    .text.USART1_IRQHandler  stm32u3xx_it.o
+    0x080042e0   0x080042e0   0x0000001e   Code   RO         1115    .text.USB_DevInit   stm32u3xx_ll_usb.o
+    0x080042fe   0x080042fe   0x00000002   PAD
+    0x08004300   0x08004300   0x00000012   Code   RO         1111    .text.USB_DisableGlobalInt  stm32u3xx_ll_usb.o
+    0x08004312   0x08004312   0x00000002   PAD
+    0x08004314   0x08004314   0x00000002   Code   RO           79    .text.UsageFault_Handler  stm32u3xx_it.o
+    0x08004316   0x08004316   0x00000002   PAD
+    0x08004318   0x08004318   0x00000026   Code   RO         1381    .text.cb_consume    uart_ring.o
+    0x0800433e   0x0800433e   0x00000002   PAD
+    0x08004340   0x08004340   0x0000011a   Code   RO         1371    .text.cb_init       uart_ring.o
+    0x0800445a   0x0800445a   0x00000002   PAD
+    0x0800445c   0x0800445c   0x0000000e   Code   RO         1373    .text.cb_is_empty   uart_ring.o
+    0x0800446a   0x0800446a   0x00000002   PAD
+    0x0800446c   0x0800446c   0x0000003a   Code   RO         1383    .text.cb_produce    uart_ring.o
+    0x080044a6   0x080044a6   0x00000002   PAD
+    0x080044a8   0x080044a8   0x00000010   Code   RO         1264    .text.flush         nanomodbus.o
+    0x080044b8   0x080044b8   0x00000020   Code   RO           42    .text.fputc         usart.o
+    0x080044d8   0x080044d8   0x0000018a   Code   RO         1218    .text.handle_read_coils  modbus.o
+    0x08004662   0x08004662   0x00000002   PAD
+    0x08004664   0x08004664   0x000002d0   Code   RO         1354    .text.handle_read_discrete  nanomodbus.o
+    0x08004934   0x08004934   0x0000018a   Code   RO         1220    .text.handle_read_discrete_inputs  modbus.o
+    0x08004abe   0x08004abe   0x00000002   PAD
+    0x08004ac0   0x08004ac0   0x0000073c   Code   RO         1346    .text.handle_read_file_record  nanomodbus.o
+    0x080051fc   0x080051fc   0x00000094   Code   RO         1226    .text.handle_read_holding_registers  modbus.o
+    0x08005290   0x08005290   0x00000094   Code   RO         1228    .text.handle_read_input_registers  modbus.o
+    0x08005324   0x08005324   0x00000320   Code   RO         1360    .text.handle_read_registers  nanomodbus.o
+    0x08005644   0x08005644   0x00000572   Code   RO         1350    .text.handle_read_write_registers  nanomodbus.o
+    0x08005bb6   0x08005bb6   0x00000002   PAD
+    0x08005bb8   0x08005bb8   0x00000414   Code   RO         1348    .text.handle_write_file_record  nanomodbus.o
+    0x08005fcc   0x08005fcc   0x000001b2   Code   RO         1222    .text.handle_write_multiple_coils  modbus.o
+    0x0800617e   0x0800617e   0x00000002   PAD
+    0x08006180   0x08006180   0x00000094   Code   RO         1230    .text.handle_write_multiple_registers  modbus.o
+    0x08006214   0x08006214   0x00000036   Code   RO         1224    .text.handle_write_single_coil  modbus.o
+    0x0800624a   0x0800624a   0x00000002   PAD
+    0x0800624c   0x0800624c   0x0000001c   Code   RO         1232    .text.handle_write_single_register  modbus.o
+    0x08006268   0x08006268   0x00000022   Code   RO           11    .text.main          main.o
+    0x0800628a   0x0800628a   0x00000002   PAD
+    0x0800628c   0x0800628c   0x00000016   Code   RO         1290    .text.nmbs_callbacks_create  nanomodbus.o
+    0x080062a2   0x080062a2   0x00000002   PAD
+    0x080062a4   0x080062a4   0x00000144   Code   RO         1262    .text.nmbs_crc_calc  nanomodbus.o
+    0x080063e8   0x080063e8   0x0000002a   Code   RO         1260    .text.nmbs_platform_conf_create  nanomodbus.o
+    0x08006412   0x08006412   0x00000002   PAD
+    0x08006414   0x08006414   0x000000b8   Code   RO         1292    .text.nmbs_server_create  nanomodbus.o
+    0x080064cc   0x080064cc   0x00000d4c   Code   RO         1294    .text.nmbs_server_poll  nanomodbus.o
+    0x08007218   0x08007218   0x00000006   Code   RO         1258    .text.nmbs_set_byte_timeout  nanomodbus.o
+    0x0800721e   0x0800721e   0x00000002   PAD
+    0x08007220   0x08007220   0x00000006   Code   RO         1256    .text.nmbs_set_read_timeout  nanomodbus.o
+    0x08007226   0x08007226   0x00000002   PAD
+    0x08007228   0x08007228   0x00000046   Code   RO         1356    .text.put_res_header  nanomodbus.o
+    0x0800726e   0x0800726e   0x00000002   PAD
+    0x08007270   0x08007270   0x00000098   Code   RO         1214    .text.read_serial   modbus.o
+    0x08007308   0x08007308   0x00000066   Code   RO         1274    .text.recv          nanomodbus.o
+    0x0800736e   0x0800736e   0x00000002   PAD
+    0x08007370   0x08007370   0x000000ae   Code   RO         1276    .text.recv_msg_footer  nanomodbus.o
+    0x0800741e   0x0800741e   0x00000002   PAD
+    0x08007420   0x08007420   0x00000248   Code   RO         1344    .text.recv_msg_header  nanomodbus.o
+    0x08007668   0x08007668   0x00000238   Code   RO         1288    .text.recv_read_device_identification_res  nanomodbus.o
+    0x080078a0   0x080078a0   0x00000210   Code   RO         1358    .text.recv_read_discrete_res  nanomodbus.o
+    0x08007ab0   0x08007ab0   0x000001e2   Code   RO         1284    .text.recv_read_file_record_res  nanomodbus.o
+    0x08007c92   0x08007c92   0x00000002   PAD
+    0x08007c94   0x08007c94   0x00000270   Code   RO         1328    .text.recv_read_registers_res  nanomodbus.o
+    0x08007f04   0x08007f04   0x000000f4   Code   RO         1272    .text.recv_res_header  nanomodbus.o
+    0x08007ff8   0x08007ff8   0x0000021e   Code   RO         1286    .text.recv_write_file_record_res  nanomodbus.o
+    0x08008216   0x08008216   0x00000002   PAD
+    0x08008218   0x08008218   0x00000152   Code   RO         1280    .text.recv_write_multiple_coils_res  nanomodbus.o
+    0x0800836a   0x0800836a   0x00000002   PAD
+    0x0800836c   0x0800836c   0x00000152   Code   RO         1282    .text.recv_write_multiple_registers_res  nanomodbus.o
+    0x080084be   0x080084be   0x00000002   PAD
+    0x080084c0   0x080084c0   0x00000152   Code   RO         1270    .text.recv_write_single_coil_res  nanomodbus.o
+    0x08008612   0x08008612   0x00000002   PAD
+    0x08008614   0x08008614   0x00000152   Code   RO         1278    .text.recv_write_single_register_res  nanomodbus.o
+    0x08008766   0x08008766   0x00000002   PAD
+    0x08008768   0x08008768   0x000000c8   Code   RO         1352    .text.send_exception_msg  nanomodbus.o
+    0x08008830   0x08008830   0x00000076   Code   RO         1314    .text.send_msg      nanomodbus.o
+    0x080088a6   0x080088a6   0x00000002   PAD
+    0x080088a8   0x080088a8   0x0000002a   Code   RO         1216    .text.write_serial  modbus.o
+    0x080088d2   0x080088d2   0x00000002   PAD
+    0x080088d4   0x080088d4   0x00000020   Code   RO         1576    i.__0printf$6       mc_w.l(printf6.o)
+    0x080088f4   0x080088f4   0x0000000e   Code   RO         1731    i.__scatterload_copy  mc_w.l(handlers.o)
+    0x08008902   0x08008902   0x00000002   Code   RO         1732    i.__scatterload_null  mc_w.l(handlers.o)
+    0x08008904   0x08008904   0x0000000e   Code   RO         1733    i.__scatterload_zeroinit  mc_w.l(handlers.o)
+    0x08008912   0x08008912   0x00000002   PAD
+    0x08008914   0x08008914   0x000002f0   Code   RO         1583    i._printf_core      mc_w.l(printf6.o)
+    0x08008c04   0x08008c04   0x00000024   Code   RO         1584    i._printf_post_padding  mc_w.l(printf6.o)
+    0x08008c28   0x08008c28   0x0000002e   Code   RO         1585    i._printf_pre_padding  mc_w.l(printf6.o)
+    0x08008c56   0x08008c56   0x00000002   PAD
+    0x08008c58   0x08008c58   0x00000024   Code   RO         1405    i.puts              mc_w.l(puts.o)
+    0x08008c7c   0x08008c7c   0x0000001c   Data   RO          780    .rodata..Lswitch.table.HAL_GPIO_DeInit  stm32u3xx_hal_gpio.o
+    0x08008c98   0x08008c98   0x00000010   Data   RO         1174    .rodata.AHBPrescTable  system_stm32u3xx.o
+    0x08008ca8   0x08008ca8   0x00000008   Data   RO         1175    .rodata.APBPrescTable  system_stm32u3xx.o
+    0x08008cb0   0x08008cb0   0x00000018   Data   RO          296    .rodata.UARTPrescTable  stm32u3xx_hal_uart.o
+    0x08008cc8   0x08008cc8   0x00000010   Data   RO          341    .rodata.cst8        stm32u3xx_hal_uart_ex.o
+    0x08008cd8   0x08008cd8   0x00000019   Data   RO         1242    .rodata.str1.1      modbus.o
+    0x08008cf1   0x08008cf1   0x00000003   PAD
+    0x08008cf4   0x08008cf4   0x00000020   Data   RO         1730    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08008990, Size: 0x00000df8, Max: 0x00030000, ABSOLUTE)
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08008d18, Size: 0x00001d88, Max: 0x00030000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000000   0x08008990   0x00000004   Data   RW         1661    .data               mc_w.l(stdout.o)
-    0x20000004   0x08008994   0x00000008   Data   RW          554    .data..L_MergedGlobals  stm32u3xx_hal.o
-    0x2000000c   0x0800899c   0x00000004   Data   RW         1173    .data.SystemCoreClock  system_stm32u3xx.o
-    0x20000010        -       0x00000058   Zero   RW         1218    .bss..L_MergedGlobals  modbus.o
+    0x20000000   0x08008d18   0x00000004   Data   RW         1696    .data               mc_w.l(stdout.o)
+    0x20000004   0x08008d1c   0x00000008   Data   RW          554    .data..L_MergedGlobals  stm32u3xx_hal.o
+    0x2000000c   0x08008d24   0x00000004   Data   RW         1173    .data.SystemCoreClock  system_stm32u3xx.o
+    0x20000010        -       0x00000058   Zero   RW         1245    .bss..L_MergedGlobals  modbus.o
     0x20000068        -       0x00000094   Zero   RW           46    .bss.hlpuart1       usart.o
     0x200000fc        -       0x000002e4   Zero   RW           62    .bss.hpcd_USB_DRD_FS  usb.o
     0x200003e0        -       0x00000094   Zero   RW           47    .bss.huart1         usart.o
-    0x20000474        -       0x00000204   Zero   RW         1217    .bss.modbus_usart_rx_cb  modbus.o
-    0x20000678        -       0x00000170   Zero   RW         1216    .bss.nmbs           modbus.o
-    0x200007e8        -       0x000000fa   Zero   RW         1212    .bss.server_coils   modbus.o
-    0x200008e2        -       0x000000fa   Zero   RW         1214    .bss.server_discrete_inputs  modbus.o
-    0x200009dc        -       0x0000000a   Zero   RW         1215    .bss.server_input_registers  modbus.o
-    0x200009e6        -       0x0000000a   Zero   RW         1213    .bss.server_registers  modbus.o
-    0x200009f0        -       0x00000004   Zero   RW          553    .bss.uwTick         stm32u3xx_hal.o
-    0x200009f4   0x080089a0   0x00000004   PAD
-    0x200009f8        -       0x00000400   Zero   RW            1    STACK               startup_stm32u385xx.o
+    0x20000474        -       0x00000204   Zero   RW         1243    .bss.modbus_usart_rx_cb  modbus.o
+    0x20000678        -       0x00000170   Zero   RW         1244    .bss.nmbs           modbus.o
+    0x200007e8        -       0x000000fa   Zero   RW         1238    .bss.server_coils   modbus.o
+    0x200008e2        -       0x000000fa   Zero   RW         1239    .bss.server_discrete_inputs  modbus.o
+    0x200009dc        -       0x000007d2   Zero   RW         1240    .bss.server_input_registers  modbus.o
+    0x200011ae        -       0x000007d2   Zero   RW         1241    .bss.server_registers  modbus.o
+    0x20001980        -       0x00000004   Zero   RW          553    .bss.uwTick         stm32u3xx_hal.o
+    0x20001984   0x08008d28   0x00000004   PAD
+    0x20001988        -       0x00000400   Zero   RW            1    STACK               startup_stm32u385xx.o
 
 
-    Execution Region RW_IRAM2 (Exec base: 0x20030000, Load base: 0x080089a0, Size: 0x00000000, Max: 0x00010000, ABSOLUTE)
+    Execution Region RW_IRAM2 (Exec base: 0x20030000, Load base: 0x08008d28, Size: 0x00000000, Max: 0x00010000, ABSOLUTE)
 
     **** No section assigned to this execution region ****
 
@@ -3336,8 +3307,8 @@ Image component sizes
 
         32          0          0          0          0       2235   gpio.o
        202          0          0          0          0       3840   main.o
-      2196          0          0          0       1492      14563   modbus.o
-     15204        328        482          0          0     102506   nanomodbus.o
+      2554         32         25          0       5476      20067   modbus.o
+     15402         46          0          0          0     111190   nanomodbus.o
         48         12        564          0       1024        876   startup_stm32u385xx.o
        296          6          0          8          4      14167   stm32u3xx_hal.o
        306          6          0          0          0      13886   stm32u3xx_hal_cortex.o
@@ -3354,14 +3325,14 @@ Image component sizes
         32          0          0          0          0       5278   stm32u3xx_it.o
         48          0          0          0          0      22668   stm32u3xx_ll_usb.o
        142          0         24          4          0       3824   system_stm32u3xx.o
-       110          0          0          0          0       3893   uart_ring.o
+       392          0          0          0          0       3893   uart_ring.o
        562          0          0          0        296      11393   usart.o
        156          0          0          0        740       6380   usb.o
 
     ----------------------------------------------------------------------
-     33240        544       1172         12       3560     339293   Object Totals
+     34080        294        716         12       7544     353481   Object Totals
          0          0         32          0          0          0   (incl. Generated)
-       134          0          2          0          4          0   (incl. Padding)
+       136          0          3          0          4          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -3382,25 +3353,25 @@ Image component sizes
         26          0          0          0          0         80   memcmp.o
         36          0          0          0          0         68   memcpya.o
         36          0          0          0          0        108   memseta.o
-       372         14          0          0          0        184   printf1.o
-        12          6          0          0          0         68   putchar.o
+       866         14          0          0          0        352   printf6.o
+        36          6          0          0          0         80   puts.o
          0          0          0          4          0          0   stdout.o
         14          0          0          0          0         68   strlen.o
         44          0          0          0          0         80   uidiv.o
         98          0          0          0          0         92   uldiv.o
 
     ----------------------------------------------------------------------
-       800         38          0          4          0        952   Library Totals
-         2          0          0          0          0          0   (incl. Padding)
+      1320         38          0          4          0       1132   Library Totals
+         4          0          0          0          0          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   Library Name
 
-       798         38          0          4          0        952   mc_w.l
+      1316         38          0          4          0       1132   mc_w.l
 
     ----------------------------------------------------------------------
-       800         38          0          4          0        952   Library Totals
+      1320         38          0          4          0       1132   Library Totals
 
     ----------------------------------------------------------------------
 
@@ -3409,15 +3380,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     34040        582       1172         16       3560     339613   Grand Totals
-     34040        582       1172         16       3560     339613   ELF Image Totals
-     34040        582       1172         16          0          0   ROM Totals
+     35400        332        716         16       7544     353877   Grand Totals
+     35400        332        716         16       7544     353877   ELF Image Totals
+     35400        332        716         16          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                35212 (  34.39kB)
-    Total RW  Size (RW Data + ZI Data)              3576 (   3.49kB)
-    Total ROM Size (Code + RO Data + RW Data)      35228 (  34.40kB)
+    Total RO  Size (Code + RO Data)                36116 (  35.27kB)
+    Total RW  Size (RW Data + ZI Data)              7560 (   7.38kB)
+    Total ROM Size (Code + RO Data + RW Data)      36132 (  35.29kB)
 
 ==============================================================================
 
